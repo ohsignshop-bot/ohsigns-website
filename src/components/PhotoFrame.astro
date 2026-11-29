@@ -1,0 +1,61 @@
+---
+/**
+ * Tilted marigold photo frame. Pass a PNG path from /public/work; a sibling
+ * .webp (generated at 960px) is served first when it exists.
+ */
+interface Props {
+  src: string;
+  alt: string;
+  tilt?: number;
+  class?: string;
+  eager?: boolean;
+}
+
+const { src, alt, tilt = -3, class: cls = '', eager = false } = Astro.props;
+const webp = src.replace(/\.png$/i, '.webp');
+---
+
+<figure class={`photo-frame ${cls}`} style={`--tilt: ${tilt}deg`}>
+  <picture>
+    {webp !== src && <source srcset={webp} type="image/webp" />}
+    <img
+      src={src}
+      alt={alt}
+      width="960"
+      height="524"
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : undefined}
+      decoding="async"
+    />
+  </picture>
+  <slot />
+</figure>
+
+<style>
+  .photo-frame {
+    margin: 0;
+    padding: clamp(8px, 1.6vw, 16px);
+    background: var(--yellow);
+    box-shadow: 8px 10px 0 rgba(0, 0, 0, 0.45);
+    transform: rotate(var(--tilt));
+    transition: transform var(--duration-base) var(--ease-out-expo);
+  }
+  .photo-frame picture {
+    display: block;
+    aspect-ratio: var(--frame-ratio, 1 / 1);
+    overflow: hidden;
+    background: #9a9a9a;
+  }
+  .photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (hover: hover) {
+    :global(a:hover) > .photo-frame,
+    .photo-frame:hover {
+      transform: rotate(0deg) translateY(-6px);
+    }
+  }
+</style>
