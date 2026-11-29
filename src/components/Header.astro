@@ -97,16 +97,15 @@ function isActive(href: string) {
     position: sticky;
     top: 0;
     z-index: 100;
-    background-color: var(--key);
-    border-bottom: 1px solid rgba(245, 240, 232, 0.08);
+    background-color: var(--key-2);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
   }
 
   .header-inner {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 2rem;
-    height: 4rem;
+    gap: 2.5rem;
+    height: 4.75rem;
   }
 
   /* Logo */
@@ -117,7 +116,7 @@ function isActive(href: string) {
     line-height: 1;
   }
   .logo-img {
-    height: 28px;
+    height: 44px;
     width: auto;
     display: block;
   }
@@ -143,34 +142,40 @@ function isActive(href: string) {
   }
 
   .nav-link {
-    display: block;
-    padding: 0.375rem 0.875rem;
-    font-family: var(--font-mono);
-    font-size: var(--text-mono);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--smoke);
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1.125rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: #fff;
     transition: color var(--duration-fast);
   }
-  .nav-link:hover { color: var(--paper); }
-  .nav-link--active { color: var(--yellow); }
+  .nav-link:hover { color: var(--yellow); }
+  .nav-link--active {
+    color: var(--yellow);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
 
   .header-actions {
     display: flex;
     align-items: center;
     gap: 1rem;
     flex-shrink: 0;
+    margin-left: auto;
   }
 
-  /* Header CTA — compact sticker button */
+  /* Header CTA — oversized sticker that hangs below the bar edge */
   .header-cta {
-    padding: 0.5rem 1.25rem;
-    font-size: 0.875rem;
+    font-size: 1.75rem;
+    padding: 0.5rem 1.75rem;
+    border-width: 5px;
+    transform: rotate(-3deg) translateY(10px);
   }
-  /* Override the ::after inset for the small header button */
-  .header-cta::after {
-    inset: 3px;
-  }
+  .header-cta:hover { transform: rotate(-1deg) translateY(8px); }
+  .header-cta:active { transform: rotate(-1deg) translateY(12px); }
 
   /* Mobile toggle */
   .nav-toggle {
@@ -185,9 +190,9 @@ function isActive(href: string) {
 
   /* Mobile menu */
   .nav-mobile {
-    border-top: 1px solid rgba(245, 240, 232, 0.06);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
     padding: 1rem 0 1.5rem;
-    background-color: var(--key);
+    background-color: var(--key-2);
   }
   .nav-mobile ul {
     list-style: none;
@@ -210,6 +215,8 @@ function isActive(href: string) {
   }
 
   @media (max-width: 767px) {
+    .header-inner { height: 4rem; }
+    .logo-img { height: 36px; }
     .nav-desktop { display: none; }
     .nav-toggle  { display: flex; }
     .header-actions .header-cta { display: none; }

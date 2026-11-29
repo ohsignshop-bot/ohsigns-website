@@ -1,8 +1,14 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import RegistrationMark from '../components/RegistrationMark.astro';
-import CropCorners from '../components/CropCorners.astro';
+import PhotoFrame from '../components/PhotoFrame.astro';
 import { getCollection } from 'astro:content';
+
+const heroFrames = [
+  { src: '/work/storefront-window.png', alt: 'Storefront window graphics and vinyl lettering at night', tilt: -5 },
+  { src: '/work/fleet-decals.png',      alt: 'Service van with cut-vinyl logo panel and door lettering', tilt: -4 },
+  { src: '/work/spice-route-wrap.png',  alt: 'Food truck with bold vinyl panel graphics',                 tilt: -4 },
+];
+const galleryTilts = [-3, 2, -2, 3];
 
 const featuredWork = (await getCollection('work', ({ data }) => data.featured))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
@@ -60,43 +66,23 @@ const jsonLd = JSON.stringify({
   <script type="application/ld+json" set:html={jsonLd} slot="head" />
 
   <!-- ─── Hero ──────────────────────────────────────────────────────────────── -->
-  <section class="hero section-y" aria-labelledby="hero-heading">
+  <section class="hero" aria-labelledby="hero-heading">
     <div class="container hero-inner">
-
-      <div class="hero-content">
-        <p class="text-label hero-label">Winston-Salem, NC · Est. 2022</p>
-
-        <!-- Fix 6: off-register — cyan + magenta only, no yellow plate -->
-        <!-- Fix 3: new headline "CUT. PRINT. STICK." -->
-        <h1 id="hero-heading" class="text-hero hero-heading off-register">
-          Cut.<br/>Print.<br/>Stick.
+      <div class="hero-stage">
+        {heroFrames.map((f, i) => (
+          <PhotoFrame class={`hero-frame hero-frame-${i + 1}`} src={f.src} alt={f.alt} tilt={f.tilt} eager />
+        ))}
+        <h1 id="hero-heading" class="hero-title text-comic">
+          Design<span class="hero-dot" aria-hidden="true"></span><span class="sr-only">, </span>Print<span class="hero-dot" aria-hidden="true"></span><span class="sr-only">, </span>Impact
         </h1>
-
-        <!-- Fix 3: confident, self-referential, no comparisons -->
-        <p class="hero-body">
-          Decals, UV printing, and brand design — designed, printed, and cut
-          in-house by one person in Winston-Salem.
-        </p>
-        <div class="hero-actions">
-          <a href="/quote" class="btn-sticker">Get a Quote</a>
-          <a href="/sample-pack" class="btn btn-outline">Free Sample Pack</a>
-        </div>
       </div>
 
-      <!-- Effect 2: registration marks panel -->
-      <div class="hero-register-panel" aria-hidden="true">
-        <div class="hrp-inner">
-          <RegistrationMark size={40} color="var(--cyan)"    class="hrp-mark hrp-mark-tl" />
-          <RegistrationMark size={40} color="var(--magenta)" class="hrp-mark hrp-mark-tr" />
-          <RegistrationMark size={40} color="var(--yellow)"  class="hrp-mark hrp-mark-bl" />
-          <RegistrationMark size={40} color="var(--paper)"   class="hrp-mark hrp-mark-br" />
-          <div class="hrp-center">
-            <span class="hrp-logo">Oh<span class="hrp-bang">!</span></span>
-            <p class="hrp-sub">Signs</p>
-          </div>
-        </div>
-      </div>
-
+      <nav class="hero-links" aria-label="Get started">
+        <a href="/quote">Get a Quote</a>
+        <span class="hero-links-sep" aria-hidden="true">|</span>
+        <a href="/work">See Our Work</a>
+      </nav>
+      <p class="hero-sub">Decals, UV printing &amp; design. Made in-house in Winston-Salem, NC.</p>
     </div>
   </section>
 
@@ -109,8 +95,7 @@ const jsonLd = JSON.stringify({
       </div>
       <div class="services-grid">
         {services.map(({ href, color, code, name, blurb }) => (
-          <a href={href} class="service-card" style={`--card-color: ${color}`}>
-            <CropCorners color="var(--key)" gap={8} size={12} weight={1} />
+          <a href={href} class="service-card comic-panel" style={`--card-color: ${color}; --panel-shadow: ${color}`}>
             <div class="service-card-header">
               <span class="service-code text-mono" style={`background:${color}; color: var(--key)`}>{code}</span>
             </div>
@@ -132,7 +117,6 @@ const jsonLd = JSON.stringify({
 
       <!-- Effect 4: cut-path card -->
       <div class="cut-path-card" aria-hidden="true">
-        <CropCorners color="var(--yellow)" gap={10} size={14} weight={1} />
         <div class="cut-path-inner">
           <p class="cut-path-label text-mono">4 × 5.25 in</p>
           <p class="cut-path-big">Free.</p>
@@ -162,23 +146,11 @@ const jsonLd = JSON.stringify({
         <h2 id="work-heading" class="text-h2">Recent projects.</h2>
       </div>
       <div class="gallery-grid">
-        {featuredWork.map((entry) => (
+        {featuredWork.map((entry, i) => (
           <a href={`/work/${entry.slug}`} class="gallery-card">
-            <div class="gallery-card-img-wrap">
-              <CropCorners color="var(--key)" gap={8} size={10} weight={1} />
-              <img
-                src={entry.data.image}
-                alt={entry.data.imageAlt}
-                width="600"
-                height="400"
-                loading="lazy"
-                decoding="async"
-              />
-              <div class="gallery-card-overlay">
-                <span class="gallery-card-category text-mono">{entry.data.category}</span>
-              </div>
-            </div>
+            <PhotoFrame class="gallery-frame" src={entry.data.image} alt={entry.data.imageAlt} tilt={galleryTilts[i % galleryTilts.length]} />
             <div class="gallery-card-body">
+              <span class="gallery-card-category">{entry.data.category}</span>
               <h3 class="gallery-card-title">{entry.data.title}</h3>
             </div>
           </a>
@@ -213,8 +185,7 @@ const jsonLd = JSON.stringify({
   <!-- ─── CTA band ─────────────────────────────────────────────────────────── -->
   <section class="cta-band section-paper">
     <div class="container cta-band-inner">
-      <div class="cta-crop-box">
-        <CropCorners color="var(--key)" gap={12} size={16} weight={1} />
+      <div class="cta-crop-box comic-panel">
         <div class="cta-content">
           <h2 class="text-h2 cta-heading">Ready to make something?</h2>
           <p class="cta-body">
@@ -233,92 +204,93 @@ const jsonLd = JSON.stringify({
 
 <style>
   /* ── Hero ─────────────────────────────────────────────────────────────────── */
-  .hero { background-color: var(--key); }
+  .hero {
+    background-color: var(--key);
+    padding-block: clamp(2.5rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem);
+    overflow: hidden;
+  }
   .hero-inner {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: clamp(2rem, 6vw, 5rem);
-    align-items: center;
-  }
-
-  .hero-label { color: var(--smoke); margin-bottom: 1.25rem; }
-
-  /* Fix 6 — off-register: cyan + magenta only, no yellow plate */
-  .off-register {
-    text-shadow:
-      -2px -2px 0 var(--cyan),
-       2px  1px 0 var(--magenta);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .off-register { text-shadow: none; }
-  }
-
-  .hero-heading {
-    margin: 0 0 1.5rem;
-    color: var(--paper);
-    /* Bebas Neue renders all-caps; keep leading tight */
-    line-height: 0.9;
-  }
-
-  .hero-body {
-    font-size: clamp(1rem, 1.5vw, 1.125rem);
-    color: var(--smoke);
-    max-width: 44ch;
-    margin-bottom: 2.25rem;
-    line-height: 1.7;
-  }
-  .hero-actions {
     display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
+    flex-direction: column;
     align-items: center;
   }
 
-  /* Registration marks panel */
-  .hero-register-panel {
-    flex-shrink: 0;
-    width: 200px;
-    height: 200px;
-  }
-  .hrp-inner {
+  /* Three overlapping frames on a fixed-ratio stage so the collage scales as one */
+  .hero-stage {
     position: relative;
-    width: 200px;
-    height: 200px;
+    width: 100%;
+    max-width: 62rem;
+    aspect-ratio: 1 / 0.62;
+  }
+  .hero-stage :global(.hero-frame) { position: absolute; }
+  .hero-stage :global(.hero-frame-1) { left: 3%;  top: 13%; width: 37%; z-index: 1; }
+  .hero-stage :global(.hero-frame-2) { left: 27%; top: 20%; width: 39%; z-index: 2; }
+  .hero-stage :global(.hero-frame-3) { left: 54%; top: 2%;  width: 42%; z-index: 3; }
+
+  .hero-title {
+    position: absolute;
+    left: 50%;
+    bottom: 9%;
+    z-index: 4;
+    width: max-content;
+    transform: translateX(-50%) rotate(-2deg);
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 7.6vw, 6rem);
+    line-height: 1;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    white-space: nowrap;
     display: flex;
     align-items: center;
-    justify-content: center;
   }
-  .hrp-mark {
-    position: absolute;
-    opacity: 0.6;
+  .hero-dot {
+    display: inline-block;
+    width: 0.32em;
+    height: 0.32em;
+    margin-inline: 0.28em;
+    border-radius: 50%;
+    background: var(--magenta);
+    border: 0.06em solid var(--outline);
+    box-shadow: 0.05em 0.06em 0 var(--outline);
   }
-  .hrp-mark-tl { top:    0; left:  0; }
-  .hrp-mark-tr { top:    0; right: 0; }
-  .hrp-mark-bl { bottom: 0; left:  0; }
-  .hrp-mark-br { bottom: 0; right: 0; }
 
-  .hrp-center { text-align: center; }
-  .hrp-logo {
-    font-family: var(--font-display);
-    font-size: 3.5rem;
+  .hero-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    line-height: 1;
-    color: var(--paper);
   }
-  .hrp-bang  { color: var(--yellow); }
-  .hrp-sub {
-    font-family: var(--font-display);
-    font-size: 1.125rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
+  .hero-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #fff;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+    transition: color var(--duration-fast);
+  }
+  .hero-links a:hover { color: var(--yellow); }
+  .hero-links-sep { color: #fff; opacity: 0.7; }
+
+  .hero-sub {
+    margin: 0.75rem 0 0;
+    font-size: var(--text-sm);
     color: var(--smoke);
-    margin: 0.25rem 0 0;
+    text-align: center;
   }
 
-  @media (max-width: 680px) {
-    .hero-inner { grid-template-columns: 1fr; }
-    .hero-register-panel { display: none; }
+  @media (max-width: 640px) {
+    .hero-stage { aspect-ratio: 1 / 1; }
+    .hero-title { bottom: 2%; }
+    .hero-links { gap: 0.75rem; font-size: var(--text-sm); }
+    .hero-stage :global(.hero-frame-1) { left: 0;   top: 14%; width: 48%; }
+    .hero-stage :global(.hero-frame-2) { left: 24%; top: 30%; width: 50%; }
+    .hero-stage :global(.hero-frame-3) { left: 50%; top: 2%;  width: 50%; }
   }
 
   /* ── Services strip ───────────────────────────────────────────────────────── */
@@ -332,16 +304,26 @@ const jsonLd = JSON.stringify({
     gap: 1.5rem;
   }
   .service-card {
-    position: relative;
     display: flex;
     flex-direction: column;
     gap: 0.875rem;
     padding: 2rem 1.75rem;
-    border: 1px solid rgba(10, 10, 10, 0.12);
-    color: var(--key);
-    transition: border-color var(--duration-base);
+    transform: rotate(-1deg);
+    transition: transform var(--duration-base) var(--ease-out-expo),
+                box-shadow var(--duration-base) var(--ease-out-expo);
   }
-  .service-card:hover { border-color: var(--card-color, var(--key)); }
+  .service-card:nth-child(2) { transform: rotate(1deg); }
+  .service-card:hover {
+    transform: rotate(0deg) translate(-3px, -3px);
+    box-shadow: 9px 9px 0 var(--panel-shadow);
+  }
+  .service-card-name {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
 
   .service-card-header { display: flex; align-items: center; }
   .service-code {
@@ -362,10 +344,15 @@ const jsonLd = JSON.stringify({
     line-height: 1.65;
   }
   .service-card-link {
-    font-family: var(--font-mono);
-    font-size: var(--text-mono);
+    font-weight: 700;
+    font-size: var(--text-sm);
     letter-spacing: 0.04em;
-    color: var(--card-color, var(--key));
+    text-transform: uppercase;
+    color: var(--key);
+    text-decoration: underline;
+    text-decoration-color: var(--card-color);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 5px;
     margin-top: auto;
   }
 
@@ -390,9 +377,12 @@ const jsonLd = JSON.stringify({
     flex-shrink: 0;
     width: 200px;
     min-height: 240px;
-    border: 2px solid var(--yellow);
-    outline: 1px dashed rgba(255, 242, 0, 0.4);
-    outline-offset: -10px;
+    background: var(--key-2);
+    border: 4px solid var(--yellow);
+    outline: 2px dashed rgba(255, 180, 0, 0.5);
+    outline-offset: -12px;
+    box-shadow: 8px 10px 0 rgba(0, 0, 0, 0.45);
+    transform: rotate(3deg);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -430,6 +420,7 @@ const jsonLd = JSON.stringify({
     gap: 1rem;
   }
   .sample-feature-content .text-h2 { margin: 0; }
+  .sample-feature-content .btn-sticker { align-self: flex-start; white-space: normal; text-align: center; }
   .sample-body {
     color: var(--smoke);
     margin: 0;
@@ -447,43 +438,31 @@ const jsonLd = JSON.stringify({
   .gallery-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
+    gap: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 4vw, 3rem);
   }
   .gallery-card { display: block; color: var(--key); }
-  .gallery-card-img-wrap {
-    position: relative;
-    aspect-ratio: 3/2;
-    overflow: visible;
-    background: rgba(10,10,10,0.08);
-  }
-  .gallery-card-img-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: opacity var(--duration-base);
-  }
-  .gallery-card:hover .gallery-card-img-wrap img { opacity: 0.88; }
-  .gallery-card-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(10,10,10,0.55) 0%, transparent 50%);
+  .gallery-card :global(.gallery-frame) { --frame-ratio: 3 / 2; }
+  .gallery-card-body {
     display: flex;
-    align-items: flex-end;
-    padding: 0.875rem;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.25rem 0.25rem 0;
   }
   .gallery-card-category {
-    color: var(--paper);
-    background: rgba(10,10,10,0.7);
-    padding: 0.25rem 0.5rem;
-    font-size: 0.625rem;
-    letter-spacing: 0.1em;
+    flex-shrink: 0;
+    padding: 0.2rem 0.6rem;
+    background: var(--key);
+    color: var(--yellow);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transform: rotate(-3deg);
   }
-  .gallery-card-body { padding: 0.75rem 0 0; }
   .gallery-card-title {
     margin: 0;
-    font-size: 0.9375rem;
-    font-weight: 600;
+    font-size: 1rem;
+    font-weight: 700;
     color: var(--key);
   }
   .gallery-cta { margin-top: 2.5rem; }
@@ -529,11 +508,11 @@ const jsonLd = JSON.stringify({
   .cta-band { background-color: var(--paper); color: var(--key); }
   .cta-band-inner { padding-block: var(--section-y); }
   .cta-crop-box {
-    position: relative;
+    --panel-shadow: var(--magenta);
     max-width: 680px;
     margin-inline: auto;
     padding: clamp(2rem, 4vw, 3.5rem);
-    border: 1px solid rgba(10,10,10,0.15);
+    transform: rotate(-1deg);
   }
   .cta-content { display: flex; flex-direction: column; gap: 1rem; }
   .cta-heading { margin: 0; color: var(--key); }
