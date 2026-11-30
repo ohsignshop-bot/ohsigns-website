@@ -268,6 +268,8 @@ function DimPair({ field, vals, onChange }: FieldProps) {
   );
 }
 
+const TRACKER_URL = import.meta.env.PUBLIC_TRACKER_URL || 'https://bms.ohsigns.shop/jobs';
+
 const BUDGETS = ['Under $200', '$200 – $500', '$500 – $1,000', '$1,000 – $3,000', '$3,000+', 'Not sure yet'];
 
 /* ── Main component ────────────────────────────────────────────────────────── */
@@ -419,6 +421,12 @@ export default function QuoteForm({ mode = 'quote', bmsUrl }: { mode?: Mode; bms
             <span className="qf-ref-label">Your reference</span>
             <span className="qf-ref-num">{reqNum}</span>
           </p>
+        )}
+        {reqNum && (
+          <a className="qf-track-link" target="_blank" rel="noopener"
+            href={`${TRACKER_URL}/?${new URLSearchParams({ q: reqNum, email: email.trim() })}`}>
+            Track your request →
+          </a>
         )}
         <button className="qf-reset-btn" onClick={() => {
           setName(''); setEmail(''); setPhone(''); setBudget(''); setNotes(''); setShipping('');

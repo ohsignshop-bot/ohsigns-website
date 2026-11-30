@@ -450,6 +450,23 @@
   font-weight: 700;
   color: var(--qf-accent);
 }
+.qf-track-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 0 20px;
+  border: 2px solid var(--qf-accent);
+  border-radius: 10px;
+  color: var(--qf-accent);
+  font-family: var(--font-mono, 'Space Mono', monospace);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background 150ms;
+}
+.qf-track-link:hover { background: var(--qf-accent-soft); }
 .qf-reset-btn {
   min-height: 44px;
   margin-top: 8px;
