@@ -74,7 +74,6 @@ const whatsInside = [
     <div class="container">
       <div class="sample-form-wrap">
         <div class="sample-form-box">
-          <CropCorners color="var(--paper)" gap={12} size={16} weight={1} />
           <p class="text-label form-label">Request Your Pack</p>
           <p class="form-note">No obligation, no sales call. Just materials shipped to your door.</p>
           <QuoteForm client:load mode="sample" bmsUrl={bmsUrl} />
@@ -196,11 +195,7 @@ const whatsInside = [
   /* Form */
   .sample-form-section { background: var(--key); border-top: 1px solid rgba(245,240,232,0.06); }
   .sample-form-wrap { max-width: 640px; }
-  .sample-form-box {
-    position: relative;
-    padding: 2.5rem;
-    border: 1px solid rgba(245,240,232,0.1);
-  }
+  .sample-form-box { position: relative; }
   .form-label { color: var(--smoke); margin-bottom: 0.5rem; }
   .form-note {
     font-size: var(--text-sm);

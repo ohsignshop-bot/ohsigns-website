@@ -10,14 +10,14 @@ interface FieldDef {
   kind: 'dim_pair' | 'visual_radio' | 'size_grid' | 'number' | 'text' | 'textarea';
   optional?: boolean; placeholder?: string; rows?: number;
   options?: VisualOption[]; sizes?: SizeOption[];
-  mapsTo?: 'qty' | 'budget';
+  mapsTo?: 'qty';
 }
-interface ServiceDef { id: string; label: string; color: string; hex: string; fields: FieldDef[]; }
+interface ServiceDef { id: string; label: string; fields: FieldDef[]; }
 
 /* ── Service definitions ───────────────────────────────────────────────────── */
 const SERVICES: ServiceDef[] = [
   {
-    id: 'vinyl', label: 'Vinyl Decal', color: 'var(--cyan)', hex: '#00AEEF',
+    id: 'vinyl', label: 'Vinyl Decal',
     fields: [
       {
         id: 'vinyl_material', label: 'Material', kind: 'visual_radio',
@@ -34,7 +34,7 @@ const SERVICES: ServiceDef[] = [
     ],
   },
   {
-    id: 'sticker', label: 'Sticker Print', color: 'var(--magenta)', hex: '#EC008C',
+    id: 'sticker', label: 'Sticker Print',
     fields: [
       {
         id: 'sticker_shape', label: 'Shape', kind: 'visual_radio',
@@ -68,7 +68,7 @@ const SERVICES: ServiceDef[] = [
     ],
   },
   {
-    id: 'fineart', label: 'Fine-Art Print', color: 'var(--yellow)', hex: '#FFF200',
+    id: 'fineart', label: 'Fine-Art Print',
     fields: [
       {
         id: 'fineart_paper', label: 'Paper', kind: 'visual_radio',
@@ -93,7 +93,7 @@ const SERVICES: ServiceDef[] = [
     ],
   },
   {
-    id: 'uv', label: 'UV Print', color: 'var(--cyan)', hex: '#00AEEF',
+    id: 'uv', label: 'UV Print',
     fields: [
       {
         id: 'uv_substrate', label: 'Substrate', kind: 'visual_radio',
@@ -110,7 +110,7 @@ const SERVICES: ServiceDef[] = [
     ],
   },
   {
-    id: 'design', label: 'Graphic Design', color: 'var(--magenta)', hex: '#EC008C',
+    id: 'design', label: 'Graphic Design',
     fields: [
       {
         id: 'design_type', label: 'Service Type', kind: 'visual_radio',
@@ -122,32 +122,12 @@ const SERVICES: ServiceDef[] = [
           { value: 'Other / Not Sure',  label: 'Other',    icon: '<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width="1.5"/><circle cx="20" cy="28" r="1.5" fill="currentColor"/><path d="M20 24 C20 20 26 19 26 15 C26 11 23 9 20 9 C17 9 14 11 14 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>' },
         ],
       },
-      {
-        id: 'design_budget', label: 'Ballpark Budget', kind: 'visual_radio', optional: true, mapsTo: 'budget',
-        options: [
-          { value: 'Under $300',   label: 'Under $300' },
-          { value: '$300–$600',    label: '$300–$600'  },
-          { value: '$600–$1,200',  label: '$600–$1,200'},
-          { value: '$1,200+',      label: '$1,200+'    },
-          { value: 'Not sure yet', label: 'Not sure'   },
-        ],
-      },
     ],
   },
   {
-    id: 'general', label: 'General Request', color: 'var(--paper)', hex: '#F5F0E8',
+    id: 'general', label: 'General Request',
     fields: [
       { id: 'general_what', label: 'What do you need?', kind: 'text', placeholder: 'e.g. window vinyl, promotional items, a weird substrate…' },
-      {
-        id: 'general_budget', label: 'Budget', kind: 'visual_radio', optional: true, mapsTo: 'budget',
-        options: [
-          { value: 'Under $100',   label: 'Under $100'  },
-          { value: '$100–$500',    label: '$100–$500'   },
-          { value: '$500–$1,500',  label: '$500–$1,500' },
-          { value: '$1,500+',      label: '$1,500+'     },
-          { value: 'Not sure yet', label: 'Not sure'    },
-        ],
-      },
     ],
   },
 ];
@@ -205,35 +185,30 @@ function buildSummary(
 }
 
 /* ── Sub-components ────────────────────────────────────────────────────────── */
-function VisualRadio({ field, vals, onChange, hex }: {
+type FieldProps = {
   field: FieldDef; vals: Record<string, string>;
-  onChange: (id: string, v: string) => void; hex: string;
-}) {
+  onChange: (id: string, v: string) => void;
+};
+
+function VisualRadio({ field, vals, onChange }: FieldProps) {
   const sel = vals[field.id] ?? '';
-  const isText = !field.options?.some(o => o.swatch || o.icon);
   return (
-    <div className={`qf-vr${isText ? ' qf-vr--text' : ''}`}>
+    <div className="qf-vopts" role="radiogroup" aria-label={field.label}>
       {field.options?.map(opt => {
         const active = sel === opt.value;
         return (
           <button
             key={opt.value}
             type="button"
-            className={`qf-vr-opt${active ? ' qf-vr-opt--on' : ''}${opt.icon ? ' qf-vr-opt--icon' : ''}${opt.swatch ? ' qf-vr-opt--swatch' : ''}${isText ? ' qf-vr-opt--chip' : ''}`}
-            style={active ? { borderColor: hex } : undefined}
+            role="radio"
+            aria-checked={active}
+            className={`qf-vopt${active ? ' is-active' : ''}`}
             onClick={() => onChange(field.id, active ? '' : opt.value)}
             title={opt.value}
           >
-            {opt.swatch && <span className="qf-vr-swatch" style={{ background: opt.swatch }} aria-hidden="true" />}
-            {opt.icon && (
-              <span
-                className="qf-vr-icon"
-                style={active ? { color: hex } : undefined}
-                dangerouslySetInnerHTML={{ __html: opt.icon }}
-                aria-hidden="true"
-              />
-            )}
-            <span className="qf-vr-lbl" style={active ? { color: hex } : undefined}>{opt.label}</span>
+            {opt.swatch && <span className="qf-sw" style={{ background: opt.swatch }} aria-hidden="true" />}
+            {opt.icon && <span className="qf-ic" dangerouslySetInnerHTML={{ __html: opt.icon }} aria-hidden="true" />}
+            <span className="qf-vopt-text">{opt.label}</span>
           </button>
         );
       })}
@@ -241,72 +216,59 @@ function VisualRadio({ field, vals, onChange, hex }: {
   );
 }
 
-function SizeGrid({ field, vals, onChange, hex }: {
-  field: FieldDef; vals: Record<string, string>;
-  onChange: (id: string, v: string) => void; hex: string;
-}) {
+function SizeGrid({ field, vals, onChange }: FieldProps) {
   const sel = vals[field.id] ?? '';
   const sizes = field.sizes ?? [];
   const maxDim = Math.max(...sizes.flatMap(s => [s.w, s.h]), 1);
-  const SCALE = 3.0;
+  const SCALE = 4.25;
   return (
-    <div className="qf-sg">
-      <div className="qf-sg-row">
+    <>
+      <div className="qf-sizes" role="radiogroup" aria-label={field.label}>
         {sizes.map(size => {
           const key = `${size.w}x${size.h}`;
           const active = sel === key;
-          const rw = (size.w / maxDim) * SCALE;
-          const rh = (size.h / maxDim) * SCALE;
           return (
-            <button key={key} type="button"
-              className={`qf-sg-btn${active ? ' qf-sg-btn--on' : ''}`}
-              style={active ? { borderColor: hex } : undefined}
+            <button key={key} type="button" role="radio" aria-checked={active}
+              className={`qf-size${active ? ' is-active' : ''}`}
               onClick={() => onChange(field.id, active ? '' : key)}
             >
-              <span className="qf-sg-rect" style={{ width: `${rw}rem`, height: `${rh}rem`, borderColor: active ? hex : undefined }} />
-              <span className="qf-sg-lbl" style={active ? { color: hex } : undefined}>{size.label}</span>
+              <span className="qf-size-rect" style={{ width: `${(size.w / maxDim) * SCALE}rem`, height: `${(size.h / maxDim) * SCALE}rem` }} />
+              <span className="qf-size-text">{size.label}</span>
             </button>
           );
         })}
-        {/* Custom */}
-        <button type="button"
-          className={`qf-sg-btn${sel === 'custom' ? ' qf-sg-btn--on' : ''}`}
-          style={sel === 'custom' ? { borderColor: hex } : undefined}
+        <button type="button" role="radio" aria-checked={sel === 'custom'}
+          className={`qf-size${sel === 'custom' ? ' is-active' : ''}`}
           onClick={() => onChange(field.id, sel === 'custom' ? '' : 'custom')}
         >
-          <span className="qf-sg-rect qf-sg-rect--custom" style={sel === 'custom' ? { borderColor: hex } : undefined} />
-          <span className="qf-sg-lbl" style={sel === 'custom' ? { color: hex } : undefined}>Custom</span>
+          <span className="qf-size-rect qf-size-rect--custom" />
+          <span className="qf-size-text">Custom</span>
         </button>
       </div>
       {sel === 'custom' && (
-        <div className="qf-dim-row">
-          <input className="qf-input qf-input--sm" type="text" inputMode="decimal" placeholder="W"
+        <div className="qf-row-2 qf-custom-size">
+          <input className="qf-input" type="text" inputMode="decimal" placeholder="Width (in)" aria-label="Custom width in inches"
             value={vals[`${field.id}_w`] ?? ''} onChange={e => onChange(`${field.id}_w`, e.target.value)} />
-          <span className="qf-dim-x">×</span>
-          <input className="qf-input qf-input--sm" type="text" inputMode="decimal" placeholder="H"
+          <input className="qf-input" type="text" inputMode="decimal" placeholder="Height (in)" aria-label="Custom height in inches"
             value={vals[`${field.id}_h`] ?? ''} onChange={e => onChange(`${field.id}_h`, e.target.value)} />
-          <span className="qf-dim-unit">in</span>
         </div>
       )}
+    </>
+  );
+}
+
+function DimPair({ field, vals, onChange }: FieldProps) {
+  return (
+    <div className="qf-row-2">
+      <input className="qf-input" type="text" inputMode="decimal" placeholder="Width (in)" aria-label="Width in inches"
+        value={vals[`${field.id}_w`] ?? ''} onChange={e => onChange(`${field.id}_w`, e.target.value)} />
+      <input className="qf-input" type="text" inputMode="decimal" placeholder="Height (in)" aria-label="Height in inches"
+        value={vals[`${field.id}_h`] ?? ''} onChange={e => onChange(`${field.id}_h`, e.target.value)} />
     </div>
   );
 }
 
-function DimPair({ field, vals, onChange }: {
-  field: FieldDef; vals: Record<string, string>;
-  onChange: (id: string, v: string) => void;
-}) {
-  return (
-    <div className="qf-dim-row">
-      <input className="qf-input qf-input--sm" type="text" inputMode="decimal" placeholder="Width"
-        value={vals[`${field.id}_w`] ?? ''} onChange={e => onChange(`${field.id}_w`, e.target.value)} />
-      <span className="qf-dim-x">×</span>
-      <input className="qf-input qf-input--sm" type="text" inputMode="decimal" placeholder="Height"
-        value={vals[`${field.id}_h`] ?? ''} onChange={e => onChange(`${field.id}_h`, e.target.value)} />
-      <span className="qf-dim-unit">in</span>
-    </div>
-  );
-}
+const BUDGETS = ['Under $200', '$200 – $500', '$500 – $1,000', '$1,000 – $3,000', '$3,000+', 'Not sure yet'];
 
 /* ── Main component ────────────────────────────────────────────────────────── */
 export default function QuoteForm({ mode = 'quote', bmsUrl }: { mode?: Mode; bmsUrl?: string }) {
@@ -315,6 +277,7 @@ export default function QuoteForm({ mode = 'quote', bmsUrl }: { mode?: Mode; bms
   const [name,     setName]     = useState('');
   const [email,    setEmail]    = useState('');
   const [phone,    setPhone]    = useState('');
+  const [budget,   setBudget]   = useState('');
   const [notes,    setNotes]    = useState('');
   const [shipping, setShipping] = useState('');
 
@@ -337,11 +300,11 @@ export default function QuoteForm({ mode = 'quote', bmsUrl }: { mode?: Mode; bms
 
   const svc = SERVICES[svcIdx];
   const set = (id: string, v: string) => setVals(p => ({ ...p, [id]: v }));
-  const darkText = svc.hex === '#FFF200' || svc.hex === '#F5F0E8';
+  const clearErr = (k: string) => setErrs(p => ({ ...p, [k]: '' }));
 
   function applyFile(file: File) {
     setArtErr('');
-    if (file.size > MAX_FILE_BYTES) { setArtErr('File too large — 20 MB max.'); return; }
+    if (file.size > MAX_FILE_BYTES) { setArtErr('That file is over 20 MB. Send a smaller export, or email it to hello@ohsigns.shop.'); return; }
     setArtFile(file);
   }
   function removeFile() {
@@ -351,10 +314,11 @@ export default function QuoteForm({ mode = 'quote', bmsUrl }: { mode?: Mode; bms
 
   function validate() {
     const next: Record<string, string> = {};
-    if (!name.trim())  next.name  = 'Name is required.';
+    if (!name.trim())  next.name  = 'Add your name.';
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
-      next.email = 'A valid email is required.';
-    if (mode === 'sample' && !shipping.trim()) next.shipping = 'Shipping address is required.';
+      next.email = 'Add an email we can reply to, like jane@company.com.';
+    if (mode === 'quote' && !notes.trim()) next.notes = 'Tell us a little about the project: what it is, where it goes, when you need it.';
+    if (mode === 'sample' && !shipping.trim()) next.shipping = 'Add a shipping address so we know where to send it.';
     setErrs(next);
     return Object.keys(next).length === 0;
   }
@@ -387,6 +351,7 @@ export default function QuoteForm({ mode = 'quote', bmsUrl }: { mode?: Mode; bms
     if (mode === 'quote') {
       payload.product_type = svc.label;
       payload.qty = 1;
+      if (budget) payload.budget = budget;
       for (const f of svc.fields) {
         if (f.kind === 'dim_pair') {
           const w = parseFloat(vals[`${f.id}_w`] || '');
@@ -409,9 +374,6 @@ export default function QuoteForm({ mode = 'quote', bmsUrl }: { mode?: Mode; bms
         } else if (f.kind === 'number' && f.mapsTo === 'qty') {
           const q = parseInt(vals[f.id] || '1', 10);
           payload.qty = isNaN(q) ? 1 : q;
-        } else if (f.mapsTo === 'budget') {
-          const v = vals[f.id];
-          if (v) payload.budget = v;
         }
       }
     }
@@ -425,9 +387,7 @@ export default function QuoteForm({ mode = 'quote', bmsUrl }: { mode?: Mode; bms
 
     const endpoint =
       bmsUrl
-      || (typeof import.meta !== 'undefined' && (import.meta as Record<string, unknown>).env
-          ? (import.meta as Record<string, Record<string, string>>).env.PUBLIC_BMS_REQUEST_URL
-          : undefined)
+      || import.meta.env.PUBLIC_BMS_REQUEST_URL
       || 'https://bms.ohsigns.shop/api/public/requests';
 
     try {
@@ -438,7 +398,7 @@ export default function QuoteForm({ mode = 'quote', bmsUrl }: { mode?: Mode; bms
       setStatus('success');
     } catch (err) {
       console.error(err);
-      setErrMsg("Something went wrong. Email us at hello@ohsigns.shop and we'll sort it out.");
+      setErrMsg("Your request didn't go through. Nothing you typed was lost. Try sending again, or email hello@ohsigns.shop.");
       setStatus('error');
     }
   }
@@ -446,136 +406,112 @@ export default function QuoteForm({ mode = 'quote', bmsUrl }: { mode?: Mode; bms
   /* ── Success ─────────────────────────────────────────────────────────────── */
   if (status === 'success') {
     return (
-      <div className="qf-success" role="status">
-        <p className="qf-success-stage">{mode === 'sample' ? 'SAMPLE REQUEST RECEIVED' : 'QUOTE REQUEST RECEIVED'}</p>
-        <h2 className="qf-success-title">{mode === 'sample' ? "You're on the list." : "We've got it."}</h2>
-        {reqNum && (
-          <div className="qf-success-ref">
-            <span className="qf-ref-label">Your reference number</span>
-            <span className="qf-ref-num">{reqNum}</span>
-          </div>
-        )}
+      <div className="qf-card qf-success" role="status">
+        <div className="qf-success-icon" aria-hidden="true">✓</div>
+        <h2 className="qf-success-title">{mode === 'sample' ? "You're on the list." : 'Request sent.'}</h2>
         <p className="qf-success-body">
           {mode === 'sample'
-            ? 'Sample pack ships within 1–2 business days.'
-            : "Hold onto this reference — you'll hear from us within one business day."}
+            ? 'Your sample pack ships within 1–2 business days.'
+            : "We'll reply within one business day with a detailed quote."}
         </p>
+        {reqNum && (
+          <p className="qf-ref">
+            <span className="qf-ref-label">Your reference</span>
+            <span className="qf-ref-num">{reqNum}</span>
+          </p>
+        )}
         <button className="qf-reset-btn" onClick={() => {
-          setName(''); setEmail(''); setPhone(''); setNotes(''); setShipping('');
+          setName(''); setEmail(''); setPhone(''); setBudget(''); setNotes(''); setShipping('');
           setVals({}); setArtFile(null); setArtNotes(''); setNoArtwork(false);
           setErrs({}); setStatus('idle'); setReqNum('');
-        }}>Submit another request</button>
+        }}>Send another request</button>
       </div>
     );
   }
 
   /* ── Form ────────────────────────────────────────────────────────────────── */
   return (
-    <form className="qf-form" onSubmit={handleSubmit} noValidate>
-      {/* Honeypot */}
+    <form className="qf-card" onSubmit={handleSubmit} noValidate>
       <div style={{ display: 'none' }} aria-hidden="true">
         <input ref={honeypotRef} type="text" name="website" tabIndex={-1} autoComplete="off" />
       </div>
 
-      {/* ── Tabs (quote mode only) */}
       {mode === 'quote' && (
-        <div className="qf-tabs" role="tablist" aria-label="Service type">
-          {SERVICES.map((s, i) => (
-            <button
-              key={s.id} type="button" role="tab" aria-selected={i === svcIdx}
-              className={`qf-tab${i === svcIdx ? ' qf-tab--on' : ''}`}
-              style={i === svcIdx ? { background: s.hex, borderColor: s.hex, color: (s.hex === '#FFF200' || s.hex === '#F5F0E8') ? '#0A0A0A' : '#ffffff' } : undefined}
-              onClick={() => setSvcIdx(i)}
-            >{s.label}</button>
-          ))}
-        </div>
+        <section className="qf-block">
+          <h2 className="qf-block-label">Choose a service</h2>
+          <div className="qf-tabs" role="tablist" aria-label="Service type">
+            {SERVICES.map((s, i) => (
+              <button
+                key={s.id} type="button" role="tab" aria-selected={i === svcIdx}
+                className={`qf-tab${i === svcIdx ? ' is-active' : ''}`}
+                onClick={() => setSvcIdx(i)}
+              >{s.label}</button>
+            ))}
+          </div>
+        </section>
       )}
 
-      {/* ── Contact */}
-      <fieldset className="qf-fieldset">
-        <legend className="qf-legend">Contact</legend>
-        <div className="qf-row-2">
-          <label className="qf-field">
-            <span className="qf-label">Name <span className="qf-req" aria-hidden="true">*</span></span>
-            <input className={`qf-input${errs.name ? ' qf-input--err' : ''}`} type="text" value={name}
-              onChange={e => { setName(e.target.value); setErrs(p => ({ ...p, name: '' })); }}
-              placeholder="Jane Doe" autoComplete="name" />
-            {errs.name && <p className="qf-err" role="alert">{errs.name}</p>}
-          </label>
-          <label className="qf-field">
-            <span className="qf-label">Email <span className="qf-req" aria-hidden="true">*</span></span>
-            <input className={`qf-input${errs.email ? ' qf-input--err' : ''}`} type="email" value={email}
-              onChange={e => { setEmail(e.target.value); setErrs(p => ({ ...p, email: '' })); }}
-              placeholder="jane@company.com" autoComplete="email" />
-            {errs.email && <p className="qf-err" role="alert">{errs.email}</p>}
-          </label>
-        </div>
-        <label className="qf-field">
-          <span className="qf-label">Phone <span className="qf-opt">(optional)</span></span>
-          <input className="qf-input" type="tel" value={phone}
-            onChange={e => setPhone(e.target.value)} placeholder="(555) 555-5555" autoComplete="tel" />
-        </label>
-      </fieldset>
-
-      {/* ── Service fields (quote mode) */}
       {mode === 'quote' && (
-        <fieldset className="qf-fieldset">
-          <legend className="qf-legend" style={{ borderBottomColor: `${svc.hex}33` }}>{svc.label}</legend>
+        <section className="qf-block">
+          <h2 className="qf-block-label">Specifications</h2>
           {svc.fields.map(f => (
             <div key={f.id} className="qf-field">
               <span className="qf-label">
                 {f.label}
-                {f.optional && <span className="qf-opt"> (optional)</span>}
+                {f.optional && <span className="qf-opt"> optional</span>}
               </span>
-              {f.kind === 'visual_radio' && <VisualRadio field={f} vals={vals} onChange={set} hex={svc.hex} />}
-              {f.kind === 'size_grid'    && <SizeGrid    field={f} vals={vals} onChange={set} hex={svc.hex} />}
+              {f.kind === 'visual_radio' && <VisualRadio field={f} vals={vals} onChange={set} />}
+              {f.kind === 'size_grid'    && <SizeGrid    field={f} vals={vals} onChange={set} />}
               {f.kind === 'dim_pair'     && <DimPair     field={f} vals={vals} onChange={set} />}
-              {f.kind === 'number'       && (
-                <input className="qf-input" type="text" inputMode="numeric"
+              {f.kind === 'number' && (
+                <input className="qf-input" type="text" inputMode="numeric" aria-label={f.label}
                   placeholder={f.placeholder ?? '1'} value={vals[f.id] ?? ''}
                   onChange={e => set(f.id, e.target.value)} />
               )}
               {f.kind === 'text' && (
-                <input className="qf-input" type="text"
+                <input className="qf-input" type="text" aria-label={f.label}
                   placeholder={f.placeholder ?? ''} value={vals[f.id] ?? ''}
                   onChange={e => set(f.id, e.target.value)} />
               )}
               {f.kind === 'textarea' && (
-                <textarea className="qf-textarea" rows={f.rows ?? 4}
+                <textarea className="qf-textarea" rows={f.rows ?? 4} aria-label={f.label}
                   placeholder={f.placeholder ?? ''} value={vals[f.id] ?? ''}
                   onChange={e => set(f.id, e.target.value)} />
               )}
             </div>
           ))}
-        </fieldset>
+        </section>
       )}
 
-      {/* ── Artwork */}
-      <fieldset className="qf-fieldset">
-        <legend className="qf-legend">{mode === 'sample' ? 'Have artwork to share?' : 'Artwork'}</legend>
-
-        {mode === 'quote' && (
-          <label className="qf-noart-toggle">
-            <input type="checkbox" className="qf-toggle-cb" checked={noArtwork}
-              onChange={e => { setNoArtwork(e.target.checked); if (e.target.checked) removeFile(); }} />
-            <span className={`qf-toggle-box${noArtwork ? ' qf-toggle-box--on' : ''}`} aria-hidden="true" />
-            <span className="qf-toggle-lbl">No artwork yet — I'll describe the idea</span>
-          </label>
-        )}
+      <section className="qf-block">
+        <div className="qf-block-head">
+          <h2 className="qf-block-label">
+            {noArtwork ? 'Describe your idea' : mode === 'sample' ? 'Artwork to share' : 'Artwork'}
+          </h2>
+          {mode === 'quote' && (
+            <label className="qf-switch">
+              <input type="checkbox" checked={noArtwork}
+                onChange={e => { setNoArtwork(e.target.checked); if (e.target.checked) removeFile(); }} />
+              <span className="qf-switch-track" aria-hidden="true" />
+              <span className="qf-switch-text">No artwork yet</span>
+            </label>
+          )}
+        </div>
 
         {noArtwork ? (
           <textarea className="qf-textarea" rows={4} value={artNotes} onChange={e => setArtNotes(e.target.value)}
-            placeholder="Tell us about your idea — style, colors, references, anything that helps us visualize it." />
+            aria-label="Describe your idea"
+            placeholder="Colors, mood, references, what it's for. We'll work out the artwork with you." />
         ) : (
           <>
             <div
-              className={`qf-dropzone${dragOver ? ' qf-dropzone--over' : ''}${artFile ? ' qf-dropzone--filled' : ''}`}
+              className={`qf-upload${dragOver ? ' is-dragging' : ''}${artFile ? ' has-file' : ''}`}
               onDragOver={e => { e.preventDefault(); setDragOver(true); }}
               onDragLeave={() => setDragOver(false)}
               onDrop={e => { e.preventDefault(); setDragOver(false); const f = e.dataTransfer.files?.[0]; if (f) applyFile(f); }}
               onClick={() => fileRef.current?.click()}
-              role="button" tabIndex={0} aria-label="Upload artwork file"
-              onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') fileRef.current?.click(); }}
+              role="button" tabIndex={0} aria-label="Attach artwork file"
+              onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileRef.current?.click(); } }}
             >
               <input ref={fileRef} type="file" accept={ACCEPT_EXT}
                 onChange={e => { const f = e.target.files?.[0]; if (f) applyFile(f); }}
@@ -583,61 +519,86 @@ export default function QuoteForm({ mode = 'quote', bmsUrl }: { mode?: Mode; bms
               {artFile ? (
                 <div className="qf-file-attached">
                   <span className="qf-file-name">{artFile.name}</span>
-                  <span className="qf-file-size">({(artFile.size / 1024 / 1024).toFixed(1)} MB)</span>
+                  <span className="qf-file-size">{(artFile.size / 1024 / 1024).toFixed(1)} MB</span>
                   <button type="button" className="qf-file-remove"
-                    onClick={e => { e.stopPropagation(); removeFile(); }} aria-label="Remove file">
-                    ✕ Remove
-                  </button>
+                    onClick={e => { e.stopPropagation(); removeFile(); }}>Remove</button>
                 </div>
               ) : (
-                <div className="qf-dropzone-prompt">
-                  <span className="qf-dropzone-icon" aria-hidden="true">⊞</span>
-                  <span className="qf-dropzone-text">Drop file here or <span className="qf-dropzone-link">click to attach</span></span>
-                  <span className="qf-dropzone-formats">PNG · JPG · PDF · AI · SVG · EPS · 20 MB max</span>
-                </div>
+                <>
+                  <p className="qf-upload-text">Click to attach, or drag &amp; drop</p>
+                  <p className="qf-upload-hint">PNG · JPG · PDF · AI · SVG · EPS · 20 MB max</p>
+                </>
               )}
             </div>
             {artErr && <p className="qf-err" role="alert">{artErr}</p>}
-            <p className="qf-field-hint">
-              {mode === 'sample' ? 'Optional — share a reference or project you have in mind.' : 'Optional — AI, EPS, or print-ready PDF preferred.'}
-            </p>
           </>
         )}
-      </fieldset>
+      </section>
 
-      {/* ── Shipping (sample mode) */}
-      {mode === 'sample' && (
-        <fieldset className="qf-fieldset">
-          <legend className="qf-legend">Shipping</legend>
+      <section className="qf-block">
+        <h2 className="qf-block-label">Your info</h2>
+        <div className="qf-row-2">
+          <label className="qf-field">
+            <span className="qf-label">Name <span className="qf-req" aria-hidden="true">*</span></span>
+            <input className={`qf-input${errs.name ? ' qf-input--err' : ''}`} type="text" value={name} required
+              onChange={e => { setName(e.target.value); clearErr('name'); }} autoComplete="name" />
+            {errs.name && <p className="qf-err" role="alert">{errs.name}</p>}
+          </label>
+          <label className="qf-field">
+            <span className="qf-label">Email <span className="qf-req" aria-hidden="true">*</span></span>
+            <input className={`qf-input${errs.email ? ' qf-input--err' : ''}`} type="email" value={email} required
+              onChange={e => { setEmail(e.target.value); clearErr('email'); }} autoComplete="email" />
+            {errs.email && <p className="qf-err" role="alert">{errs.email}</p>}
+          </label>
+        </div>
+        <div className="qf-row-2">
+          <label className="qf-field">
+            <span className="qf-label">Phone <span className="qf-opt">optional</span></span>
+            <input className="qf-input" type="tel" value={phone}
+              onChange={e => setPhone(e.target.value)} autoComplete="tel" />
+          </label>
+          {mode === 'quote' && (
+            <label className="qf-field">
+              <span className="qf-label">Budget <span className="qf-opt">optional</span></span>
+              <select className="qf-select" value={budget} onChange={e => setBudget(e.target.value)}>
+                <option value="">Select a range…</option>
+                {BUDGETS.map(b => <option key={b} value={b}>{b}</option>)}
+              </select>
+            </label>
+          )}
+        </div>
+        {mode === 'sample' && (
           <label className="qf-field">
             <span className="qf-label">Shipping address <span className="qf-req" aria-hidden="true">*</span></span>
-            <input className={`qf-input${errs.shipping ? ' qf-input--err' : ''}`} type="text"
-              value={shipping} onChange={e => { setShipping(e.target.value); setErrs(p => ({ ...p, shipping: '' })); }}
+            <input className={`qf-input${errs.shipping ? ' qf-input--err' : ''}`} type="text" value={shipping} required
+              onChange={e => { setShipping(e.target.value); clearErr('shipping'); }}
               placeholder="123 Main St, City, State ZIP" autoComplete="street-address" />
             {errs.shipping && <p className="qf-err" role="alert">{errs.shipping}</p>}
           </label>
-        </fieldset>
-      )}
+        )}
+        <label className="qf-field">
+          <span className="qf-label">
+            {mode === 'sample' ? 'What are you evaluating?' : 'Project details'}
+            {mode === 'quote'
+              ? <span className="qf-req" aria-hidden="true"> *</span>
+              : <span className="qf-opt"> optional</span>}
+          </span>
+          <textarea className={`qf-textarea${errs.notes ? ' qf-input--err' : ''}`} rows={4} value={notes}
+            required={mode === 'quote'}
+            onChange={e => { setNotes(e.target.value); clearErr('notes'); }}
+            placeholder={mode === 'sample'
+              ? 'e.g. Comparing substrates for outdoor product labels'
+              : 'Deadline, where it goes, special requirements, questions.'} />
+          {errs.notes && <p className="qf-err" role="alert">{errs.notes}</p>}
+        </label>
+      </section>
 
-      {/* ── Notes */}
-      <fieldset className="qf-fieldset">
-        <legend className="qf-legend">{mode === 'sample' ? 'What are you evaluating?' : 'Customer notes'}</legend>
-        <textarea className="qf-textarea" rows={4} value={notes} onChange={e => setNotes(e.target.value)}
-          placeholder={mode === 'sample'
-            ? 'e.g. Evaluating substrate options for outdoor product labels'
-            : 'Deadline, special requirements, questions — anything we should know.'} />
-      </fieldset>
-
-      {/* ── Error */}
       {status === 'error' && <div className="qf-form-error" role="alert">{errMsg}</div>}
 
-      {/* ── Submit */}
-      <div className="qf-submit-row">
-        <button type="submit" className="qf-submit" disabled={status === 'submitting'}>
-          {status === 'submitting' ? 'Sending…' : mode === 'sample' ? 'Request Sample Pack' : 'Submit Quote Request'}
-        </button>
-        <p className="qf-disclaimer">No obligation. We'll review and respond within one business day.</p>
-      </div>
+      <button type="submit" className="qf-submit" disabled={status === 'submitting'}>
+        {status === 'submitting' ? 'Sending…' : mode === 'sample' ? 'Request sample pack' : 'Send quote request'}
+      </button>
+      <p className="qf-disclaimer">No obligation. We reply within one business day.</p>
     </form>
   );
 }
