@@ -44,7 +44,7 @@
   --text-mono:    0.8125rem;   /* Space Mono base */
 
   /* Spacing */
-  --section-y:   clamp(5rem, 10vw, 8rem);
+  --section-y:   clamp(2.5rem, 5vw, 4rem);
   --container-x: clamp(1.25rem, 5vw, 3rem);
   --max-content: 72rem;
 
@@ -195,6 +195,12 @@ a {
 
 /* Section spacing */
 .section-y { padding-block: var(--section-y); }
+
+/* Page-title sections sit close to the header and to the content below */
+.section-y[class*="-hero"],
+.section-y.misprint {
+  padding-block: clamp(1.75rem, 3.5vw, 2.5rem) clamp(0.5rem, 1.5vw, 1rem);
+}
 
 /* ─── Buttons ────────────────────────────────────────────────────────────────  */
 .btn {
