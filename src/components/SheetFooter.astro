@@ -3,22 +3,20 @@ interface Props { sheet?: string; }
 const { sheet } = Astro.props;
 const year = new Date().getFullYear();
 
-const navLinks = [
-  { href: '/services', label: 'Services' },
-  { href: '/work',     label: 'Work' },
-  { href: '/about',    label: 'About' },
-  { href: '/contact',  label: 'Contact' },
-  { href: '/quote',    label: 'Get a Quote' },
-];
+import site from '../data/site.json';
+import { getServices, getProducts } from '../lib/content';
+
+const hasProducts = (await getProducts()).length > 0;
+const navLinks = site.footer_links
+  .filter((l) => hasProducts || l.url !== '/shop')
+  .map((l) => ({ href: l.url, label: l.label }));
 
 const services = [
-  { href: '/services/decals', label: 'Decals & Stickers' },
-  { href: '/services/uv',     label: 'UV Printing' },
-  { href: '/services/design', label: 'Design Services' },
-  { href: '/sample-pack',     label: 'Free Sample Pack' },
+  ...(await getServices()).map((s) => ({ href: `/services/${s.id}`, label: s.data.title })),
+  { href: '/sample-pack', label: 'Free Sample Pack' },
 ];
 
-const EMAIL = 'hello@ohsigns.shop';
+const EMAIL = site.email;
 ---
 
 <footer class="sheet-footer" role="contentinfo">
@@ -43,7 +41,7 @@ const EMAIL = 'hello@ohsigns.shop';
             <span class="sf-logo-oh">Oh</span><span class="sf-logo-bang">!</span><span class="sf-logo-signs"> Signs</span>
           </span>
         </a>
-        <p class="sf-tagline">We're serious about the work, not ourselves.</p>
+        <p class="sf-tagline">{site.footer_tagline}</p>
       </div>
 
       <nav class="sf-nav" aria-label="Footer navigation">
@@ -67,7 +65,7 @@ const EMAIL = 'hello@ohsigns.shop';
           <p class="sf-nav-heading">Contact</p>
           <ul role="list">
             <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
-            <li><a href="/quote" class="sf-cta-link">Start a project &rarr;</a></li>
+            <li><a href={site.footer_cta.url} class="sf-cta-link">{site.footer_cta.label}</a></li>
           </ul>
         </div>
       </nav>
@@ -79,13 +77,13 @@ const EMAIL = 'hello@ohsigns.shop';
   <div class="sf-manifest" aria-label="Site info">
     <div class="container sf-manifest-inner">
       {sheet && <><span class="sf-manifest-item sf-sheet">SHEET {sheet}</span><span class="sf-sep" aria-hidden="true">//</span></>}
-      <span class="sf-manifest-item">OH! SIGNS LLC</span>
+      <span class="sf-manifest-item">{site.business_name}</span>
       <span class="sf-sep" aria-hidden="true">//</span>
       <span class="sf-manifest-item">&copy; {year}</span>
       <span class="sf-sep" aria-hidden="true">//</span>
       <a href={`mailto:${EMAIL}`} class="sf-manifest-item sf-manifest-email">{EMAIL}</a>
       <span class="sf-manifest-spacer" aria-hidden="true"></span>
-      <span class="sf-manifest-item sf-manifest-tagline" aria-hidden="true">MADE WITH CRAFT, NOT MAGIC.</span>
+      <span class="sf-manifest-item sf-manifest-tagline" aria-hidden="true">{site.footer_small_print}</span>
       <div class="sf-cmyk" aria-hidden="true">
         <span class="sf-chip sf-chip-c" title="Cyan">C</span>
         <span class="sf-chip sf-chip-m" title="Magenta">M</span>

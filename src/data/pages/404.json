@@ -1,0 +1,7 @@
+{
+  "stamp": "MISPRINT",
+  "title": "That page doesn't exist.",
+  "body": "Either the link is broken, or it never ran to begin with. Either way — back to the top.",
+  "button": { "label": "Go Home", "url": "/" },
+  "secondary": { "label": "Browse Services →", "url": "/services" }
+}

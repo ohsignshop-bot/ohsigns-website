@@ -2,48 +2,30 @@
 import Layout from '../../layouts/Layout.astro';
 import CropCorners from '../../components/CropCorners.astro';
 import RegistrationMark from '../../components/RegistrationMark.astro';
+import page from '../../data/pages/services.json';
+import { getServices, COLOR_VAR } from '../../lib/content';
 
-const services = [
-  {
-    href: '/services/decals',
-    label: 'DECALS & STICKERS',
-    color: 'var(--cyan)',
-    code: 'C',
-    desc: 'Die-cut vinyl, printed stickers, wall decals. Any shape, any size, no minimum.',
-    cta: 'See decal options →',
-  },
-  {
-    href: '/services/uv',
-    label: 'UV HARD GOODS',
-    color: 'var(--magenta)',
-    code: 'M',
-    desc: 'Flat-bed UV directly onto acrylic, metal, wood, PVC foam board, and more. Scratch-resistant, edge-to-edge.',
-    cta: 'See UV options →',
-  },
-  {
-    href: '/services/design',
-    label: 'DESIGN SERVICES',
-    color: 'var(--yellow)',
-    code: 'Y',
-    desc: 'Logo, brand identity, signage layout, and production-ready file prep. Art that goes to press looking right.',
-    cta: 'See design options →',
-  },
-];
+const services = (await getServices()).map((s) => ({
+  href: `/services/${s.id}`,
+  label: s.data.card_title,
+  color: COLOR_VAR[s.data.color],
+  code: s.data.code,
+  desc: s.data.card_blurb,
+  cta: s.data.card_link_text,
+}));
 ---
 
 <Layout
-  title="Services"
-  description="Die-cut vinyl decals, UV printing on rigid substrates, and brand design — made in-house at Oh! Signs."
+  title={page.seo_title}
+  description={page.seo_description}
   sheet="02/11"
 >
   <!-- Hero -->
   <section class="services-hero section-y">
     <div class="container services-hero-inner">
       <div>
-        <h1 class="text-h1 services-headline">What We Do.</h1>
-        <p class="services-intro">
-          Three capabilities. Everything in-house. No mystery vendors, no three-week gaps while your job floats across a supply chain.
-        </p>
+        <h1 class="text-h1 services-headline">{page.title}</h1>
+        <p class="services-intro">{page.intro}</p>
       </div>
       <RegistrationMark size={48} color="rgba(245,240,232,0.12)" />
     </div>
@@ -73,11 +55,11 @@ const services = [
     <div class="container">
       <div class="services-cta-box">
         <CropCorners color="var(--paper)" gap={14} size={16} weight={1} />
-        <h2 class="text-h2 services-cta-headline">Not sure what you need?</h2>
-        <p class="services-cta-body">Tell us what you're trying to accomplish. We'll figure out the right approach.</p>
+        <h2 class="text-h2 services-cta-headline">{page.cta_heading}</h2>
+        <p class="services-cta-body">{page.cta_body}</p>
         <div class="services-cta-btns">
-          <a href="/quote" class="btn-sticker">Get a Quote</a>
-          <a href="/contact" class="services-link">Ask a question →</a>
+          <a href={page.cta_button.url} class="btn-sticker">{page.cta_button.label}</a>
+          <a href={page.cta_secondary.url} class="services-link">{page.cta_secondary.label}</a>
         </div>
       </div>
     </div>

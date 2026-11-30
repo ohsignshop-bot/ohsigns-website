@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import CropCorners from '../../components/CropCorners.astro';
 import { getCollection } from 'astro:content';
+import page from '../../data/pages/work.json';
 
 const allWork = (await getCollection('work'))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
@@ -10,17 +11,15 @@ const categories = ['all', ...Array.from(new Set(allWork.map((e) => e.data.categ
 ---
 
 <Layout
-  title="Our Work"
-  description="A portfolio of recent decals, UV prints, and brand design from Oh! Signs in Winston-Salem."
+  title={page.seo_title}
+  description={page.seo_description}
   sheet="06/11"
 >
   <!-- Hero -->
   <section class="page-hero section-y">
     <div class="container">
-      <h1 class="text-h1 portfolio-title">Our Work.</h1>
-      <p class="portfolio-intro">
-        Recent projects across die-cut decals, UV printing, and brand design.
-      </p>
+      <h1 class="text-h1 portfolio-title">{page.title}</h1>
+      <p class="portfolio-intro">{page.intro}</p>
     </div>
   </section>
 
@@ -42,7 +41,7 @@ const categories = ['all', ...Array.from(new Set(allWork.map((e) => e.data.categ
 
       <div class="work-grid" id="work-grid">
         {allWork.map((entry) => (
-          <div class="work-card" data-category={entry.data.category}>
+          <a href={`/work/${entry.slug}`} class="work-card" data-category={entry.data.category}>
             <div class="work-card-img-wrap">
               <CropCorners color="var(--paper)" gap={6} size={10} weight={1} />
               <div class="work-card-img">
@@ -60,7 +59,7 @@ const categories = ['all', ...Array.from(new Set(allWork.map((e) => e.data.categ
               <span class="work-card-cat">{entry.data.category.replace('-', ' ')}</span>
               <h2 class="work-card-title">{entry.data.title}</h2>
             </div>
-          </div>
+          </a>
         ))}
       </div>
     </div>
@@ -69,10 +68,10 @@ const categories = ['all', ...Array.from(new Set(allWork.map((e) => e.data.categ
   <!-- CTA -->
   <section class="work-cta-section section-y">
     <div class="container">
-      <h2 class="text-h2 work-cta-heading">Ready to start a project?</h2>
+      <h2 class="text-h2 work-cta-heading">{page.cta_heading}</h2>
       <div class="work-cta-actions">
-        <a href="/quote" class="btn-sticker">Get a Quote</a>
-        <a href="/sample-pack" class="work-secondary-link">Request Sample Pack →</a>
+        <a href={page.cta_button.url} class="btn-sticker">{page.cta_button.label}</a>
+        <a href={page.cta_secondary.url} class="work-secondary-link">{page.cta_secondary.label}</a>
       </div>
     </div>
   </section>
@@ -118,7 +117,8 @@ const categories = ['all', ...Array.from(new Set(allWork.map((e) => e.data.categ
     grid-template-columns: repeat(3, 1fr);
     gap: 1.75rem;
   }
-  .work-card { display: flex; flex-direction: column; gap: 0.875rem; }
+  .work-card { display: flex; flex-direction: column; gap: 0.875rem; color: inherit; }
+  .work-card:hover .work-card-title { color: var(--yellow); }
   .work-card[hidden] { display: none; }
 
   .work-card-img-wrap {
@@ -179,7 +179,7 @@ const categories = ['all', ...Array.from(new Set(allWork.map((e) => e.data.categ
 
 <script>
   const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
-  const cards   = document.querySelectorAll<HTMLDivElement>('.work-card');
+  const cards   = document.querySelectorAll<HTMLElement>('.work-card');
 
   buttons.forEach((btn) => {
     btn.addEventListener('click', () => {

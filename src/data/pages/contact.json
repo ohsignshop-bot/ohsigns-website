@@ -1,0 +1,19 @@
+{
+  "seo_title": "Contact",
+  "seo_description": "Get in touch with Oh! Signs — for quotes, questions, and everything in between.",
+  "title": "Let's talk.",
+  "intro": "For quotes, use the [quote form](/quote) — it gives us what we need to respond fast. For everything else, email works great.",
+  "methods": [
+    { "label": "Email", "link_text": "hello@ohsigns.shop", "url": "mailto:hello@ohsigns.shop", "note": "Best for questions, proofing, and anything that needs a paper trail." },
+    { "label": "Quote Request", "link_text": "ohsigns.shop/quote", "url": "/quote", "note": "Start here if you know what you need. We respond within one business day — usually faster." },
+    { "label": "Response Time", "link_text": "", "url": "", "note": "Business days, usually within a few hours during shop hours. Nights and weekends — we're not robots." }
+  ],
+  "faq_heading": "Common Questions",
+  "faq": [
+    { "q": "Do you have a minimum order?", "a": "No minimum. One sticker, one sign — whatever you need. Pricing just scales with quantity." },
+    { "q": "Can you work with my existing files?", "a": "Send us what you have and we'll tell you if it's print-ready. If it needs work, we can fix it — we'll tell you upfront what that costs." },
+    { "q": "Do you ship?", "a": "Yes, nationwide. Shipping cost is quoted separately based on order size and destination." },
+    { "q": "How fast can you turn a job around?", "a": "Most orders run 3–5 business days from approved art. Rush jobs are possible — ask and we'll tell you honestly whether we can do it." },
+    { "q": "Do you do installation?", "a": "It depends on the job and your location. Ask us — we'll either handle it or point you to someone reliable." }
+  ]
+}

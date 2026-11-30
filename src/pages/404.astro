@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import CropCorners from '../components/CropCorners.astro';
+import page from '../data/pages/404.json';
 ---
 
 <Layout title="Misprint — Page Not Found" noIndex={true} sheet="11/11">
@@ -9,15 +10,12 @@ import CropCorners from '../components/CropCorners.astro';
       <div class="misprint-box">
         <CropCorners color="var(--magenta)" gap={16} size={20} weight={1.5} />
         <div class="misprint-content">
-          <p class="misprint-stamp" aria-hidden="true">MISPRINT</p>
-          <h1 class="text-h1 misprint-title">That page doesn't exist.</h1>
-          <p class="misprint-body">
-            Either the link is broken, or it never ran to begin with.
-            Either way — back to the top.
-          </p>
+          <p class="misprint-stamp" aria-hidden="true">{page.stamp}</p>
+          <h1 class="text-h1 misprint-title">{page.title}</h1>
+          <p class="misprint-body">{page.body}</p>
           <div class="misprint-actions">
-            <a href="/" class="btn-sticker">Go Home</a>
-            <a href="/services" class="misprint-link">Browse Services →</a>
+            <a href={page.button.url} class="btn-sticker">{page.button.label}</a>
+            <a href={page.secondary.url} class="misprint-link">{page.secondary.label}</a>
           </div>
         </div>
       </div>

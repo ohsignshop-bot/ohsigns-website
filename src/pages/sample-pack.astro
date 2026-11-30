@@ -4,34 +4,23 @@ import QuoteForm from '../components/QuoteForm/index.tsx';
 import CropCorners from '../components/CropCorners.astro';
 import '../components/QuoteForm/styles.css';
 
-const bmsUrl = import.meta.env.PUBLIC_BMS_REQUEST_URL || 'https://bms.ohsigns.shop/api/public/requests';
+import page from '../data/pages/sample-pack.json';
 
-const whatsInside = [
-  'Die-cut vinyl decal on cast material',
-  'Die-cut printed sticker with gloss laminate',
-  'Die-cut printed sticker with matte laminate',
-  'Die-cut printed sticker on kraft stock',
-  'UV-printed acrylic tile',
-  'UV-printed PVC foam board tile',
-  'UV-printed Dibond aluminium tile',
-];
+const bmsUrl = import.meta.env.PUBLIC_BMS_REQUEST_URL || 'https://bms.ohsigns.shop/api/public/requests';
 ---
 
 <Layout
-  title="Free Sample Pack"
-  description="Request a free 4x5.25in rigid mailer with seven finished printed pieces from Oh! Signs."
+  title={page.seo_title}
+  description={page.seo_description}
   sheet="07/11"
 >
   <!-- Hero -->
   <section class="sample-hero section-y">
     <div class="container sample-hero-inner">
       <div class="sample-hero-content">
-        <h1 class="text-h1 sample-title">Sample Pack.</h1>
-        <p class="sample-intro">
-          A 4×5.25" rigid mailer with seven finished printed pieces — real production output, not swatches.
-          See and feel exactly what we make before you order anything.
-        </p>
-        <a href="#sample-form" class="btn-sticker" style="margin-top: 1.75rem;">Request Yours Free</a>
+        <h1 class="text-h1 sample-title">{page.title}</h1>
+        <p class="sample-intro">{page.intro}</p>
+        <a href="#sample-form" class="btn-sticker" style="margin-top: 1.75rem;">{page.button}</a>
       </div>
 
       <!-- Packing-slip badge -->
@@ -41,8 +30,7 @@ const whatsInside = [
           <div class="badge-inner">
             <p class="badge-label">OH! SIGNS</p>
             <p class="badge-big">SAMPLE<br/>PACK</p>
-            <p class="badge-sub">7 pieces</p>
-            <p class="badge-sub">4×5.25" mailer</p>
+            {page.badge_lines.map((l) => <p class="badge-sub">{l}</p>)}
             <div class="badge-stamp">FREE</div>
           </div>
         </div>
@@ -53,19 +41,16 @@ const whatsInside = [
   <!-- What's inside -->
   <section class="contents-section section-y">
     <div class="container">
-      <p class="text-label contents-label">Contents — 7 pieces</p>
+      <p class="text-label contents-label">{page.contents_heading}</p>
       <ol class="contents-list">
-        {whatsInside.map((item, i) => (
+        {page.contents.map((item, i) => (
           <li class="contents-item">
             <span class="contents-num">{String(i + 1).padStart(2, '0')}</span>
             <span class="contents-text">{item}</span>
           </li>
         ))}
       </ol>
-      <p class="contents-note">
-        Every piece is production output — cut, printed, and finished the same way your order would be.
-        No mock-ups, no display samples.
-      </p>
+      <p class="contents-note">{page.contents_note}</p>
     </div>
   </section>
 
@@ -74,8 +59,8 @@ const whatsInside = [
     <div class="container">
       <div class="sample-form-wrap">
         <div class="sample-form-box">
-          <p class="text-label form-label">Request Your Pack</p>
-          <p class="form-note">No obligation, no sales call. Just materials shipped to your door.</p>
+          <p class="text-label form-label">{page.form_heading}</p>
+          <p class="form-note">{page.form_note}</p>
           <QuoteForm client:load mode="sample" bmsUrl={bmsUrl} />
         </div>
       </div>
