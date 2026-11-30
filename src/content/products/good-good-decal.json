@@ -1,13 +1,13 @@
 {
   "name": "Good Good Decal",
-  "price": "3",
+  "price": "$2.99",
   "image": "",
   "image_alt": "Single color customer cut vinyl decal.",
   "category": "Vinyl Decal",
   "summary": "Good Good single color vinyl decal",
-  "description": "",
+  "description": "Full Description od the product goes here, for more information contact us, thanks.",
   "button_label": "Ask about this",
-  "button_link": "",
+  "button_link": "Link to order",
   "available": true,
   "featured": false,
   "order": 10
