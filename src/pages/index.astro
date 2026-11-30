@@ -2,65 +2,42 @@
 import Layout from '../layouts/Layout.astro';
 import PhotoFrame from '../components/PhotoFrame.astro';
 import { getCollection } from 'astro:content';
+import home from '../data/pages/home.json';
+import site from '../data/site.json';
+import { getServices, COLOR_VAR, lines } from '../lib/content';
 
-const heroFrames = [
-  { src: '/work/storefront-window.png', alt: 'Storefront window graphics and vinyl lettering at night', tilt: -5 },
-  { src: '/work/fleet-decals.png',      alt: 'Service van with cut-vinyl logo panel and door lettering', tilt: -4 },
-  { src: '/work/spice-route-wrap.png',  alt: 'Food truck with bold vinyl panel graphics',                 tilt: -4 },
-];
+const heroTilts = [-5, -4, -4];
+const heroFrames = home.hero_frames.slice(0, 3);
 const galleryTilts = [-3, 2, -2, 3];
 
 const featuredWork = (await getCollection('work', ({ data }) => data.featured))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
   .slice(0, 4);
 
-const services = [
-  {
-    href: '/services/decals',
-    color: 'var(--cyan)',
-    code: 'C',
-    name: 'Decals & Stickers',
-    blurb: 'Die-cut vinyl decals and stickers in any shape and size. Designed and cut here.',
-  },
-  {
-    href: '/services/uv',
-    color: 'var(--magenta)',
-    code: 'M',
-    name: 'UV Printing',
-    blurb: 'Flat-bed UV on rigid substrates — aluminum, acrylic, PVC foam, wood. Edge to edge.',
-  },
-  {
-    href: '/services/design',
-    color: 'var(--yellow)',
-    code: 'Y',
-    name: 'Design Services',
-    blurb: 'Logo, brand identity, and print-ready artwork. Files go to press looking correct.',
-  },
-];
-
-// Fix 6 — renamed process stages
-const steps = [
-  { n: 'PREPRESS',   title: 'Tell us what you need', body: 'Fill out the quote form or email us directly. The more detail you give, the faster we turn a quote around.' },
-  { n: 'PROOF',      title: 'We send a quote',        body: 'Usually within one business day. You approve the price and artwork before anything runs.' },
-  { n: 'PRODUCTION', title: 'Made here',              body: 'Fabricated in-house in Winston-Salem, NC. One person, one shop — no handoffs.' },
-  { n: 'DELIVERY',   title: 'Ships or pick up',       body: 'We ship nationwide. Local pickup is available.' },
-];
+const services = (await getServices()).map((s) => ({
+  href: `/services/${s.id}`,
+  color: COLOR_VAR[s.data.color],
+  code: s.data.code,
+  name: s.data.card_title,
+  blurb: s.data.card_blurb,
+  linkText: s.data.card_link_text,
+}));
 
 const jsonLd = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
-  "name": "OH! Signs LLC",
+  "name": site.business_name,
   "url": "https://ohsigns.shop",
-  "email": "hello@ohsigns.shop",
-  "description": "Die-cut vinyl decals, UV printing, and brand design. Made in-house in Winston-Salem, NC.",
+  "email": site.email,
+  "description": home.seo_description,
   "areaServed": "US",
   "priceRange": "$$",
 });
 ---
 
 <Layout
-  title="Oh! Signs"
-  description="Die-cut vinyl decals, UV printing, and brand design. Made in-house in Winston-Salem, NC."
+  title={home.seo_title}
+  description={home.seo_description}
   sheet="01/11"
 >
   <script type="application/ld+json" set:html={jsonLd} slot="head" />
@@ -70,19 +47,27 @@ const jsonLd = JSON.stringify({
     <div class="container hero-inner">
       <div class="hero-stage">
         {heroFrames.map((f, i) => (
-          <PhotoFrame class={`hero-frame hero-frame-${i + 1}`} src={f.src} alt={f.alt} tilt={f.tilt} eager />
+          <PhotoFrame class={`hero-frame hero-frame-${i + 1}`} src={f.image} alt={f.alt} tilt={heroTilts[i]} eager />
         ))}
         <h1 id="hero-heading" class="hero-title text-comic">
-          Design<span class="hero-dot" aria-hidden="true"></span><span class="sr-only">, </span>Print<span class="hero-dot" aria-hidden="true"></span><span class="sr-only">, </span>Impact
+          {home.hero_words.map((word, i) => (
+            <>
+              {i > 0 && <><span class="hero-dot" aria-hidden="true"></span><span class="sr-only">, </span></>}
+              {word}
+            </>
+          ))}
         </h1>
       </div>
 
       <nav class="hero-links" aria-label="Get started">
-        <a href="/quote">Get a Quote</a>
-        <span class="hero-links-sep" aria-hidden="true">|</span>
-        <a href="/work">See Our Work</a>
+        {home.hero_links.map((l, i) => (
+          <>
+            {i > 0 && <span class="hero-links-sep" aria-hidden="true">|</span>}
+            <a href={l.url}>{l.label}</a>
+          </>
+        ))}
       </nav>
-      <p class="hero-sub">Decals, UV printing &amp; design. Made in-house in Winston-Salem, NC.</p>
+      <p class="hero-sub">{home.hero_subline}</p>
     </div>
   </section>
 
@@ -90,22 +75,22 @@ const jsonLd = JSON.stringify({
   <section class="services-strip section-paper section-y" aria-labelledby="services-heading">
     <div class="container">
       <div class="section-header">
-        <h2 id="services-heading" class="text-h2">Three things.<br/>Done well.</h2>
+        <h2 id="services-heading" class="text-h2" set:html={lines(home.services_heading)} />
       </div>
       <div class="services-grid">
-        {services.map(({ href, color, code, name, blurb }) => (
+        {services.map(({ href, color, code, name, blurb, linkText }) => (
           <a href={href} class="service-card comic-panel" style={`--card-color: ${color}; --panel-shadow: ${color}`}>
             <div class="service-card-header">
               <span class="service-code text-mono" style={`background:${color}; color: var(--key)`}>{code}</span>
             </div>
             <h3 class="text-h3 service-card-name">{name}</h3>
             <p class="service-card-blurb">{blurb}</p>
-            <span class="service-card-link">Learn more →</span>
+            <span class="service-card-link">{linkText}</span>
           </a>
         ))}
       </div>
       <div class="services-cta">
-        <a href="/services" class="btn-sticker btn-sticker-paper">Browse all services</a>
+        <a href={home.services_button.url} class="btn-sticker btn-sticker-paper">{home.services_button.label}</a>
       </div>
     </div>
   </section>
@@ -113,63 +98,57 @@ const jsonLd = JSON.stringify({
   <!-- ─── Sample pack feature ──────────────────────────────────────────────── -->
   <section class="sample-feature section-y" aria-labelledby="sample-heading">
     <div class="container sample-feature-inner">
-
-      <!-- Effect 4: cut-path card -->
       <div class="cut-path-card" aria-hidden="true">
         <div class="cut-path-inner">
-          <p class="cut-path-label text-mono">4 × 5.25 in</p>
-          <p class="cut-path-big">Free.</p>
-          <p class="cut-path-sub text-mono">Seven<br/>printed<br/>pieces.</p>
+          <p class="cut-path-label text-mono">{home.sample_card_top}</p>
+          <p class="cut-path-big">{home.sample_card_big}</p>
+          <p class="cut-path-sub text-mono" set:html={lines(home.sample_card_bottom)} />
         </div>
       </div>
 
-      <!-- Fix 4: rewritten sample pack copy -->
       <div class="sample-feature-content">
-        <h2 id="sample-heading" class="text-h2">We'll send you a free sample pack.</h2>
-        <p class="sample-body">
-          A 4×5.25" rigid mailer with seven finished printed pieces from our shop —
-          actual output, not swatches. Decals, UV prints, different substrates and finishes,
-          all produced here. See what the work looks like before you commit to anything.
-        </p>
-        <a href="/sample-pack" class="btn-sticker">Request a Free Sample Pack</a>
+        <h2 id="sample-heading" class="text-h2">{home.sample_heading}</h2>
+        <p class="sample-body">{home.sample_body}</p>
+        <a href={home.sample_button.url} class="btn-sticker">{home.sample_button.label}</a>
       </div>
     </div>
   </section>
 
   <!-- ─── Work gallery teaser ──────────────────────────────────────────────── -->
-  <section class="gallery-teaser section-paper section-y" aria-labelledby="work-heading">
-    <div class="container">
-      <div class="section-header">
-        <h2 id="work-heading" class="text-h2">Recent projects.</h2>
+  {featuredWork.length > 0 && (
+    <section class="gallery-teaser section-paper section-y" aria-labelledby="work-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="work-heading" class="text-h2">{home.work_heading}</h2>
+        </div>
+        <div class="gallery-grid">
+          {featuredWork.map((entry, i) => (
+            <a href={`/work/${entry.slug}`} class="gallery-card">
+              <PhotoFrame class="gallery-frame" src={entry.data.image} alt={entry.data.imageAlt} tilt={galleryTilts[i % galleryTilts.length]} />
+              <div class="gallery-card-body">
+                <span class="gallery-card-category">{entry.data.category}</span>
+                <h3 class="gallery-card-title">{entry.data.title}</h3>
+              </div>
+            </a>
+          ))}
+        </div>
+        <div class="gallery-cta">
+          <a href={home.work_button.url} class="btn-sticker btn-sticker-paper">{home.work_button.label}</a>
+        </div>
       </div>
-      <div class="gallery-grid">
-        {featuredWork.map((entry, i) => (
-          <a href={`/work/${entry.slug}`} class="gallery-card">
-            <PhotoFrame class="gallery-frame" src={entry.data.image} alt={entry.data.imageAlt} tilt={galleryTilts[i % galleryTilts.length]} />
-            <div class="gallery-card-body">
-              <span class="gallery-card-category">{entry.data.category}</span>
-              <h3 class="gallery-card-title">{entry.data.title}</h3>
-            </div>
-          </a>
-        ))}
-      </div>
-      <div class="gallery-cta">
-        <a href="/work" class="btn-sticker btn-sticker-paper">See all work</a>
-      </div>
-    </div>
-  </section>
+    </section>
+  )}
 
   <!-- ─── How it works ─────────────────────────────────────────────────────── -->
-  <!-- Fix 6: PREPRESS → PROOF → PRODUCTION → DELIVERY -->
   <section class="how-it-works section-y" aria-labelledby="how-heading">
     <div class="container">
       <div class="section-header">
-        <h2 id="how-heading" class="text-h2">How it works.</h2>
+        <h2 id="how-heading" class="text-h2">{home.steps_heading}</h2>
       </div>
       <div class="steps-grid">
-        {steps.map(({ n, title, body }) => (
+        {home.steps.map(({ label, title, body }) => (
           <div class="step">
-            <span class="step-stage text-mono" aria-label={n}>{n}</span>
+            <span class="step-stage text-mono">{label}</span>
             <h3 class="text-h3 step-title">{title}</h3>
             <p class="step-body">{body}</p>
           </div>
@@ -183,13 +162,11 @@ const jsonLd = JSON.stringify({
     <div class="container cta-band-inner">
       <div class="cta-crop-box comic-panel">
         <div class="cta-content">
-          <h2 class="text-h2 cta-heading">Ready to make something?</h2>
-          <p class="cta-body">
-            Send us what you have. We'll quote it, proof it, and make it.
-          </p>
+          <h2 class="text-h2 cta-heading">{home.cta_heading}</h2>
+          <p class="cta-body">{home.cta_body}</p>
           <div class="cta-actions">
-            <a href="/quote" class="btn-sticker btn-sticker-paper">Get a Quote</a>
-            <a href="mailto:hello@ohsigns.shop" class="btn btn-outline-ink">Email us directly</a>
+            <a href={home.cta_button.url} class="btn-sticker btn-sticker-paper">{home.cta_button.label}</a>
+            <a href={home.cta_secondary.url} class="btn btn-outline-ink">{home.cta_secondary.label}</a>
           </div>
         </div>
       </div>

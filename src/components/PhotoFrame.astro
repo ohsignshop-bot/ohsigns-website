@@ -1,8 +1,6 @@
 ---
-/**
- * Tilted marigold photo frame. Pass a PNG path from /public/work; a sibling
- * .webp (generated at 960px) is served first when it exists.
- */
+import { webpSibling } from '../lib/content';
+
 interface Props {
   src: string;
   alt: string;
@@ -12,12 +10,12 @@ interface Props {
 }
 
 const { src, alt, tilt = -3, class: cls = '', eager = false } = Astro.props;
-const webp = src.replace(/\.png$/i, '.webp');
+const webp = webpSibling(src);
 ---
 
 <figure class={`photo-frame ${cls}`} style={`--tilt: ${tilt}deg`}>
   <picture>
-    {webp !== src && <source srcset={webp} type="image/webp" />}
+    {webp && <source srcset={webp} type="image/webp" />}
     <img
       src={src}
       alt={alt}

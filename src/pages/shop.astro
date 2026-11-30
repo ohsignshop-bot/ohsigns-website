@@ -1,0 +1,124 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PhotoFrame from '../components/PhotoFrame.astro';
+import page from '../data/pages/shop.json';
+import { getProducts, blockMd } from '../lib/content';
+
+const products = await getProducts();
+const tilts = [-2, 2, -1, 1];
+
+const linkFor = (p: (typeof products)[number]) =>
+  p.data.button_link || `${page.default_button_link}?product=${encodeURIComponent(p.data.name)}`;
+const isExternal = (url: string) => /^https?:\/\//i.test(url);
+---
+
+<Layout title={page.seo_title} description={page.seo_description}>
+  <section class="shop-hero section-y">
+    <div class="container">
+      <h1 class="text-h1 shop-title">{page.title}</h1>
+      <p class="shop-intro">{page.intro}</p>
+    </div>
+  </section>
+
+  <section class="shop-grid-section section-y">
+    <div class="container">
+      {products.length === 0 ? (
+        <div class="shop-empty comic-panel">
+          <p>{page.empty_message}</p>
+          <a href="/quote" class="btn-sticker btn-sticker-paper">Get a Quote</a>
+        </div>
+      ) : (
+        <div class="shop-grid">
+          {products.map((p, i) => {
+            const url = linkFor(p);
+            return (
+              <article class="product" id={p.id}>
+                {p.data.image
+                  ? <PhotoFrame class="product-frame" src={p.data.image} alt={p.data.image_alt || p.data.name} tilt={tilts[i % tilts.length]} />
+                  : <div class="product-noimg" aria-hidden="true">{p.data.name.charAt(0)}</div>}
+                <div class="product-body">
+                  <div class="product-top">
+                    <h2 class="product-name">{p.data.name}</h2>
+                    {p.data.price && <span class="product-price">{p.data.price}</span>}
+                  </div>
+                  {p.data.category && <span class="product-cat">{p.data.category}</span>}
+                  {p.data.summary && <p class="product-summary">{p.data.summary}</p>}
+                  {p.data.description && <div class="product-desc" set:html={blockMd(p.data.description)} />}
+                  <a
+                    href={url}
+                    class="btn-sticker product-btn"
+                    {...(isExternal(url) ? { target: '_blank', rel: 'noopener' } : {})}
+                  >{p.data.button_label}</a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .shop-title { margin: 0 0 0.75rem; }
+  .shop-intro { margin: 0; max-width: 54ch; color: var(--smoke); font-size: var(--text-sm); line-height: 1.7; }
+
+  .shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .product { display: flex; flex-direction: column; gap: 1.25rem; }
+  .product :global(.product-frame) { --frame-ratio: 1 / 1; }
+  .product-noimg {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--key-2);
+    border: 3px dashed rgba(255, 180, 0, 0.5);
+    font-family: var(--font-display);
+    font-size: 4rem;
+    color: var(--yellow);
+  }
+  .product-body { display: flex; flex-direction: column; gap: 0.5rem; padding-inline: 0.25rem; }
+  .product-top { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+  .product-name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.1;
+    color: var(--paper);
+  }
+  .product-price {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--yellow);
+  }
+  .product-cat {
+    align-self: flex-start;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--smoke);
+  }
+  .product-summary { margin: 0; color: var(--paper); font-size: var(--text-sm); line-height: 1.6; }
+  .product-desc { color: var(--smoke); font-size: var(--text-sm); line-height: 1.6; }
+  .product-desc :global(p) { margin: 0 0 0.5rem; }
+  .product-desc :global(a) { color: var(--yellow); text-decoration: underline; }
+  .product-btn { align-self: flex-start; margin-top: 0.5rem; font-size: 1.125rem; }
+
+  .shop-empty {
+    max-width: 36rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    transform: rotate(-1deg);
+    --panel-shadow: var(--yellow);
+  }
+  .shop-empty p { margin: 0 0 1.25rem; font-size: 1rem; line-height: 1.6; }
+</style>

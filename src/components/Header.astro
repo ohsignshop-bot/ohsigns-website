@@ -1,10 +1,11 @@
 ---
-const navLinks = [
-  { href: '/services', label: 'Services' },
-  { href: '/work',     label: 'Work' },
-  { href: '/about',    label: 'About' },
-  { href: '/contact',  label: 'Contact' },
-];
+import site from '../data/site.json';
+import { getProducts } from '../lib/content';
+
+const hasProducts = (await getProducts()).length > 0;
+const navLinks = site.nav_links
+  .filter((l) => hasProducts || l.url !== '/shop')
+  .map((l) => ({ href: l.url, label: l.label }));
 
 const pathname = Astro.url.pathname;
 function isActive(href: string) {
@@ -53,7 +54,7 @@ function isActive(href: string) {
     </nav>
 
     <div class="header-actions">
-      <a href="/quote" class="btn-sticker header-cta">Get a Quote</a>
+      <a href={site.header_button.url} class="btn-sticker header-cta">{site.header_button.label}</a>
 
       <!-- Mobile menu toggle -->
       <button
@@ -86,7 +87,7 @@ function isActive(href: string) {
         </li>
       ))}
       <li>
-        <a href="/quote" class="btn-sticker nav-mobile-cta">Get a Quote</a>
+        <a href={site.header_button.url} class="btn-sticker nav-mobile-cta">{site.header_button.label}</a>
       </li>
     </ul>
   </nav>

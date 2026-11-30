@@ -1,0 +1,44 @@
+{
+  "title": "UV Printing",
+  "order": 2,
+  "color": "magenta",
+  "code": "M",
+  "seo_description": "Flat-bed UV printing onto acrylic, metal, wood, foam board, and more. Made in-house at Oh! Signs.",
+  "card_title": "UV Printing",
+  "card_blurb": "Flat-bed UV on rigid substrates — aluminum, acrylic, PVC foam, wood. Edge to edge.",
+  "card_link_text": "See UV options →",
+  "intro": "Flat-bed UV curing means ink bonds directly to the substrate — no wrap, no laminate required. Scratch-resistant, fade-resistant, as sharp as the file you send.",
+  "quote_button": "Get a UV Quote",
+  "show_sample_link": true,
+  "items_heading": "Why UV",
+  "items": [
+    { "name": "Prints on almost anything", "desc": "If it's flat and fits on the bed, we can print on it. Bring the weird idea — we probably can." },
+    { "name": "No laminate required", "desc": "UV-cured ink is already hard. For most indoor applications you don't need a protective overlay." },
+    { "name": "White ink capable", "desc": "Print white on dark or clear substrates. Essential for backlit acrylic and anything where white needs to pop." },
+    { "name": "Edge-to-edge coverage", "desc": "We can print within a couple millimetres of the edge. No white border unless you want one." }
+  ],
+  "side_list": {
+    "heading": "Substrates",
+    "items": [
+      "Acrylic — clear, white, frosted",
+      "Aluminium composite (Dibond)",
+      "Aluminium sheet",
+      "PVC foam board",
+      "Wood — sealed",
+      "Glass — non-tempered",
+      "Rigid PVC",
+      "Ceramic tile",
+      "Leather and faux leather",
+      "Powder-coated metal"
+    ],
+    "note": "Don't see your material? Ask — we test new substrates regularly."
+  },
+  "specs_heading": "What to send us.",
+  "specs": [
+    { "label": "Preferred format", "value": "Print-ready PDF, AI, or layered PSD at 300 dpi. Include crop marks for bordered jobs." },
+    { "label": "Colour mode", "value": "CMYK. We can convert from RGB — ask if you need a proof first." },
+    { "label": "Max print area", "value": "Varies by substrate. Contact us for oversized quotes." },
+    { "label": "Lead time", "value": "2–4 business days standard. Same-day rush available for simple jobs — ask." }
+  ],
+  "specs_button": "Start a UV Quote"
+}

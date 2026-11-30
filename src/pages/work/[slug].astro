@@ -1,0 +1,107 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PhotoFrame from '../../components/PhotoFrame.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const work = await getCollection('work');
+  return work.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+const d = entry.data;
+const dateLabel = d.date.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+
+<Layout title={d.title} description={d.imageAlt}>
+  <section class="work-hero section-y">
+    <div class="container work-detail">
+      <nav aria-label="Breadcrumb" class="breadcrumb">
+        <a href="/work">Work</a>
+        <span aria-hidden="true"> / </span>
+        <span aria-current="page">{d.title}</span>
+      </nav>
+      <h1 class="text-h1 work-title">{d.title}</h1>
+      <p class="work-meta">
+        <span class="work-cat">{d.category}</span>
+        {d.client && <span>{d.client}</span>}
+        <span>{dateLabel}</span>
+      </p>
+
+      <PhotoFrame class="work-frame" src={d.image} alt={d.imageAlt} tilt={-2} eager />
+
+      <div class="work-body">
+        <Content />
+      </div>
+
+      <div class="work-actions">
+        <a href="/quote" class="btn-sticker">Get a Quote</a>
+        <a href="/work" class="work-back">← All work</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .work-detail { max-width: 52rem; }
+  .breadcrumb {
+    display: flex;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--smoke);
+    margin-bottom: 1.5rem;
+  }
+  .breadcrumb a:hover { color: var(--paper); }
+  .breadcrumb span[aria-current] { color: var(--yellow); }
+
+  .work-title { margin: 0 0 0.75rem; }
+  .work-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    align-items: center;
+    margin: 0 0 2rem;
+    font-size: var(--text-sm);
+    color: var(--smoke);
+  }
+  .work-cat {
+    padding: 0.15rem 0.6rem;
+    background: var(--yellow);
+    color: var(--key);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transform: rotate(-3deg);
+  }
+  .work-detail :global(.work-frame) { --frame-ratio: 16 / 9; margin-bottom: 2.5rem; }
+
+  .work-body {
+    max-width: 65ch;
+    color: var(--paper);
+    line-height: 1.7;
+  }
+  .work-body :global(p) { margin: 0 0 1rem; }
+  .work-body :global(a) { color: var(--yellow); text-decoration: underline; }
+  .work-body :global(img) { margin: 1.5rem 0; }
+
+  .work-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+  .work-back {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--smoke);
+  }
+  .work-back:hover { color: var(--paper); }
+</style>

@@ -1,0 +1,376 @@
+# Oh! Signs website editor (Sveltia CMS). Every Publish commits to the `dev`
+# branch, which rebuilds testing.ohsigns.shop in about 1–2 minutes.
+backend:
+  name: github
+  repo: ohsignshop-bot/ohsigns-website
+  branch: dev
+  commit_messages:
+    create: 'content: add {{collection}} "{{slug}}"'
+    update: 'content: update {{collection}} "{{slug}}"'
+    delete: 'content: delete {{collection}} "{{slug}}"'
+    uploadMedia: 'content: upload "{{path}}"'
+    deleteMedia: 'content: delete "{{path}}"'
+
+site_url: https://testing.ohsigns.shop
+display_url: https://testing.ohsigns.shop
+logo_url: /favicon.svg
+
+media_folder: public/uploads
+public_folder: /uploads
+
+media_libraries:
+  default:
+    config:
+      max_file_size: 15000000
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 2000
+          height: 2000
+
+collections:
+  # ── Pages ──────────────────────────────────────────────────────────────────
+  - name: pages
+    label: Pages
+    label_singular: Page
+    icon: description
+    files:
+      - name: home
+        label: Home page
+        file: src/data/pages/home.json
+        format: json
+        fields:
+          - { name: seo_title, label: Browser tab title, widget: string }
+          - { name: seo_description, label: Google description, widget: text }
+          - name: hero_frames
+            label: Top photos (the 3 tilted yellow frames)
+            widget: list
+            min: 1
+            max: 3
+            fields:
+              - { name: image, label: Photo, widget: image }
+              - { name: alt, label: Photo description (for screen readers and Google), widget: string }
+          - name: hero_words
+            label: Big headline words (shown with dots between them)
+            widget: list
+            min: 1
+            max: 4
+            field: { name: word, label: Word, widget: string }
+          - name: hero_links
+            label: Links under the headline
+            widget: list
+            max: 3
+            fields: [{ name: label, label: Text, widget: string }, { name: url, label: Link, widget: string }]
+          - { name: hero_subline, label: Small line under the links, widget: string }
+          - { name: services_heading, label: Services section title (press Enter for a new line), widget: text }
+          - { name: services_button, label: Services section button, widget: object, fields: &link_fields [{ name: label, label: Button text, widget: string }, { name: url, label: "Link (a page like /quote, a full https:// address, or mailto:)", widget: string }] }
+          - { name: sample_card_top, label: Sample card — small top text, widget: string }
+          - { name: sample_card_big, label: Sample card — big word, widget: string }
+          - { name: sample_card_bottom, label: Sample card — bottom text (Enter for new line), widget: text }
+          - { name: sample_heading, label: Sample section title, widget: string }
+          - { name: sample_body, label: Sample section text, widget: text }
+          - { name: sample_button, label: Sample section button, widget: object, fields: *link_fields }
+          - { name: work_heading, label: Recent projects title, widget: string, hint: Projects marked "Show on home page" in Work appear here. }
+          - { name: work_button, label: Recent projects button, widget: object, fields: *link_fields }
+          - { name: steps_heading, label: How it works — title, widget: string }
+          - name: steps
+            label: How it works — steps
+            widget: list
+            fields:
+              - { name: label, label: Small label, widget: string }
+              - { name: title, label: Step title, widget: string }
+              - { name: body, label: Step text, widget: text }
+          - { name: cta_heading, label: Bottom box — title, widget: string }
+          - { name: cta_body, label: Bottom box — text, widget: text }
+          - { name: cta_button, label: Bottom box — main button, widget: object, fields: *link_fields }
+          - { name: cta_secondary, label: Bottom box — second button, widget: object, fields: *link_fields }
+
+      - name: services_page
+        label: Services page (the overview)
+        file: src/data/pages/services.json
+        format: json
+        fields:
+          - { name: seo_title, label: Browser tab title, widget: string }
+          - { name: seo_description, label: Google description, widget: text }
+          - { name: title, label: Page title, widget: string }
+          - { name: intro, label: Intro text, widget: text }
+          - { name: cta_heading, label: Bottom box — title, widget: string }
+          - { name: cta_body, label: Bottom box — text, widget: text }
+          - { name: cta_button, label: Bottom box — main button, widget: object, fields: *link_fields }
+          - { name: cta_secondary, label: Bottom box — second link, widget: object, fields: *link_fields }
+
+      - name: work_page
+        label: Work page (the gallery)
+        file: src/data/pages/work.json
+        format: json
+        fields:
+          - { name: seo_title, label: Browser tab title, widget: string }
+          - { name: seo_description, label: Google description, widget: text }
+          - { name: title, label: Page title, widget: string }
+          - { name: intro, label: Intro text, widget: text }
+          - { name: cta_heading, label: Bottom title, widget: string }
+          - { name: cta_button, label: Bottom main button, widget: object, fields: *link_fields }
+          - { name: cta_secondary, label: Bottom second link, widget: object, fields: *link_fields }
+
+      - name: shop_page
+        label: Shop page
+        file: src/data/pages/shop.json
+        format: json
+        fields:
+          - { name: seo_title, label: Browser tab title, widget: string }
+          - { name: seo_description, label: Google description, widget: text }
+          - { name: title, label: Page title, widget: string }
+          - { name: intro, label: Intro text, widget: text }
+          - { name: empty_message, label: Message when there are no products, widget: text }
+          - { name: default_button_link, label: Where product buttons go when a product has no link of its own, widget: string, hint: Usually /quote. The product name is added so you know what they asked about. }
+
+      - name: about
+        label: About page
+        file: src/data/pages/about.json
+        format: json
+        fields:
+          - { name: seo_title, label: Browser tab title, widget: string }
+          - { name: seo_description, label: Google description, widget: text }
+          - { name: title, label: Page title, widget: string }
+          - { name: lead, label: Intro text, widget: text }
+          - { name: story_heading, label: Story — small heading, widget: string }
+          - { name: story, label: Story text (leave a blank line between paragraphs), widget: text }
+          - { name: values_heading, label: Values — small heading, widget: string }
+          - name: values
+            label: Values
+            widget: list
+            fields:
+              - { name: name, label: Value, widget: string }
+              - { name: desc, label: Explanation, widget: text }
+          - { name: cta_heading, label: Bottom box — title, widget: string }
+          - { name: cta_body, label: Bottom box — text, widget: text }
+          - { name: cta_button, label: Bottom box — main button, widget: object, fields: *link_fields }
+          - { name: cta_secondary, label: Bottom box — second link, widget: object, fields: *link_fields }
+
+      - name: contact
+        label: Contact page
+        file: src/data/pages/contact.json
+        format: json
+        fields:
+          - { name: seo_title, label: Browser tab title, widget: string }
+          - { name: seo_description, label: Google description, widget: text }
+          - { name: title, label: Page title, widget: string }
+          - { name: intro, label: Intro text, widget: markdown, buttons: [bold, italic, link], editor_components: [], modes: [rich_text], minimal: true }
+          - name: methods
+            label: Ways to reach you
+            widget: list
+            fields:
+              - { name: label, label: Heading, widget: string }
+              - { name: link_text, label: Link text (leave empty for no link), widget: string, required: false }
+              - { name: url, label: Link address, widget: string, required: false }
+              - { name: note, label: Note, widget: text }
+          - { name: faq_heading, label: Questions — small heading, widget: string }
+          - name: faq
+            label: Common questions
+            widget: list
+            fields:
+              - { name: q, label: Question, widget: string }
+              - { name: a, label: Answer, widget: text }
+
+      - name: sample_pack
+        label: Sample pack page
+        file: src/data/pages/sample-pack.json
+        format: json
+        fields:
+          - { name: seo_title, label: Browser tab title, widget: string }
+          - { name: seo_description, label: Google description, widget: text }
+          - { name: title, label: Page title, widget: string }
+          - { name: intro, label: Intro text, widget: text }
+          - { name: button, label: Button text, widget: string }
+          - name: badge_lines
+            label: Badge small lines
+            widget: list
+            field: { name: line, label: Line, widget: string }
+          - { name: contents_heading, label: Contents — heading, widget: string }
+          - name: contents
+            label: What's in the pack
+            widget: list
+            field: { name: item, label: Item, widget: string }
+          - { name: contents_note, label: Note under the list, widget: text }
+          - { name: form_heading, label: Form — heading, widget: string }
+          - { name: form_note, label: Form — note, widget: text }
+
+      - name: quote
+        label: Get a Quote page
+        file: src/data/pages/quote.json
+        format: json
+        fields:
+          - { name: seo_title, label: Browser tab title, widget: string }
+          - { name: seo_description, label: Google description, widget: text }
+          - { name: title, label: Page title, widget: string }
+          - { name: subtitle, label: Text under the title, widget: text }
+
+      - name: not_found
+        label: Page-not-found (404) page
+        file: src/data/pages/404.json
+        format: json
+        fields:
+          - { name: stamp, label: Stamp word, widget: string }
+          - { name: title, label: Title, widget: string }
+          - { name: body, label: Text, widget: text }
+          - { name: button, label: Main button, widget: object, fields: *link_fields }
+          - { name: secondary, label: Second link, widget: object, fields: *link_fields }
+
+  # ── Services ───────────────────────────────────────────────────────────────
+  - name: services
+    label: Services
+    label_singular: Service
+    icon: design_services
+    description: Each service gets its own page at /services/<name>. It also appears on the home page, the Services page, and in the footer.
+    folder: src/content/services
+    format: json
+    extension: json
+    create: true
+    delete: true
+    slug: '{{slug}}'
+    identifier_field: title
+    summary: '{{title}}'
+    sortable_fields: [order, title]
+    fields:
+      - { name: title, label: Service name, widget: string }
+      - { name: order, label: Display order (1 = first), widget: number, value_type: int, default: 10 }
+      - { name: color, label: Color, widget: select, options: [{ label: Blue, value: cyan }, { label: Red, value: magenta }, { label: Yellow, value: yellow }], default: cyan }
+      - { name: code, label: Badge letter, widget: string, required: false, hint: One or two letters shown in the small colored square. }
+      - { name: card_title, label: Card title (home and Services pages), widget: string }
+      - { name: card_blurb, label: Card text (one sentence), widget: text }
+      - { name: card_link_text, label: Card link text, widget: string, default: 'Learn more →' }
+      - { name: seo_description, label: Google description, widget: text, required: false }
+      - { name: intro, label: Page intro text, widget: text }
+      - { name: quote_button, label: Quote button text, widget: string, default: Get a Quote }
+      - { name: show_sample_link, label: Show the "Free Sample Pack" link, widget: boolean, default: true }
+      - { name: items_heading, label: List heading (e.g. What We Make), widget: string, default: What We Make }
+      - name: items
+        label: List of what you make or offer
+        widget: list
+        fields:
+          - { name: name, label: Name, widget: string }
+          - { name: desc, label: Description, widget: text }
+      - name: side_list
+        label: Side box (optional, e.g. Substrates)
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: heading, label: Heading, widget: string, required: false }
+          - name: items
+            label: Items
+            widget: list
+            required: false
+            field: { name: item, label: Item, widget: string }
+          - { name: note, label: Note under the list, widget: text, required: false }
+      - name: process
+        label: Process steps (optional)
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: heading, label: Heading, widget: string, required: false }
+          - name: steps
+            label: Steps (numbered automatically)
+            widget: list
+            required: false
+            fields:
+              - { name: title, label: Step title, widget: string }
+              - { name: body, label: Step text, widget: text }
+          - { name: button, label: Button text under the steps (leave empty for none), widget: string, required: false }
+      - { name: specs_heading, label: Specs heading (e.g. What to send us.), widget: string, required: false }
+      - name: specs
+        label: Specs (file formats, lead times…)
+        widget: list
+        required: false
+        fields:
+          - { name: label, label: Label, widget: string }
+          - { name: value, label: Details, widget: text }
+      - { name: specs_button, label: Button next to specs (leave empty for none), widget: string, required: false }
+
+  # ── Products ───────────────────────────────────────────────────────────────
+  - name: products
+    label: Products (Shop)
+    label_singular: Product
+    icon: shopping_bag
+    description: Products appear on /shop. The Shop link shows in the menu once at least one product is available.
+    folder: src/content/products
+    format: json
+    extension: json
+    create: true
+    delete: true
+    slug: '{{slug}}'
+    identifier_field: name
+    summary: '{{name}} — {{price}}'
+    sortable_fields: [order, name, price]
+    fields:
+      - { name: name, label: Product name, widget: string }
+      - { name: price, label: Price (shown exactly as typed, e.g. $12 or From $25), widget: string, required: false }
+      - { name: image, label: Photo, widget: image, required: false }
+      - { name: image_alt, label: Photo description, widget: string, required: false }
+      - { name: category, label: Category, widget: string, required: false }
+      - { name: summary, label: Short description (one line), widget: string, required: false }
+      - { name: description, label: Full description, widget: markdown, required: false, buttons: [bold, italic, link, bulleted-list], editor_components: [] }
+      - { name: button_label, label: Button text, widget: string, default: Ask about this }
+      - { name: button_link, label: Button link (leave empty to send people to the quote form), widget: string, required: false, hint: Paste a checkout or payment link here (Square, Stripe, Etsy…) to let people buy directly. }
+      - { name: available, label: Show on the website, widget: boolean, default: true }
+      - { name: featured, label: Featured, widget: boolean, default: false }
+      - { name: order, label: Display order (1 = first), widget: number, value_type: int, default: 10 }
+
+  # ── Work (portfolio) ───────────────────────────────────────────────────────
+  - name: work
+    label: Work (portfolio)
+    label_singular: Project
+    icon: photo_library
+    description: Each project gets its own page at /work/<name>.
+    folder: src/content/work
+    format: frontmatter
+    extension: md
+    create: true
+    delete: true
+    slug: '{{slug}}'
+    identifier_field: title
+    summary: '{{title}} ({{category}})'
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Project title, widget: string }
+      - { name: category, label: Category, widget: select, options: [{ label: Decals, value: decals }, { label: UV printing, value: uv }, { label: Design, value: design }, { label: Other, value: other }] }
+      - { name: image, label: Main photo, widget: image }
+      - { name: imageAlt, label: Photo description, widget: string }
+      - { name: date, label: Date, widget: datetime, time_format: false, date_format: YYYY-MM-DD, format: YYYY-MM-DD }
+      - { name: client, label: Client name (optional), widget: string, required: false }
+      - { name: featured, label: Show on home page, widget: boolean, default: false, hint: The 4 newest featured projects appear on the home page. }
+      - name: tags
+        label: Tags
+        widget: list
+        required: false
+        field: { name: tag, label: Tag, widget: string }
+      - { name: body, label: Project write-up, widget: markdown }
+
+  # ── Site settings ──────────────────────────────────────────────────────────
+  - name: settings
+    label: Site settings
+    icon: settings
+    files:
+      - name: site
+        label: Menu, footer & contact info
+        file: src/data/site.json
+        format: json
+        fields:
+          - { name: business_name, label: Business name, widget: string }
+          - { name: email, label: Contact email, widget: string }
+          - { name: location, label: Location, widget: string }
+          - { name: default_description, label: Default Google description, widget: text }
+          - name: nav_links
+            label: Top menu links
+            widget: list
+            fields: [{ name: label, label: Text, widget: string }, { name: url, label: Link, widget: string }]
+          - { name: header_button, label: Top-right button, widget: object, fields: *link_fields }
+          - { name: footer_tagline, label: Footer tagline, widget: string }
+          - name: footer_links
+            label: Footer "Navigate" links
+            widget: list
+            fields: [{ name: label, label: Text, widget: string }, { name: url, label: Link, widget: string }]
+          - { name: footer_cta, label: Footer contact link, widget: object, fields: *link_fields }
+          - { name: footer_small_print, label: Footer small print, widget: string }

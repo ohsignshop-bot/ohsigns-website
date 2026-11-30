@@ -2,21 +2,22 @@
 import Layout from '../layouts/Layout.astro';
 import CropCorners from '../components/CropCorners.astro';
 import RegistrationMark from '../components/RegistrationMark.astro';
+import page from '../data/pages/about.json';
+
+const storyParagraphs = page.story.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 ---
 
 <Layout
-  title="About"
-  description="OH! Signs is one person in Winston-Salem making die-cut decals, UV prints, and brand design in-house."
+  title={page.seo_title}
+  description={page.seo_description}
   sheet="08/11"
 >
   <!-- Hero -->
   <section class="about-hero section-y">
     <div class="container about-hero-inner">
       <div>
-        <h1 class="text-h1 about-title">We're OH! Signs.</h1>
-        <p class="about-lead">
-          One person. Winston-Salem, NC. Everything designed, printed, and cut in-house — no outsourced production, no vendor chain to call when something goes wrong.
-        </p>
+        <h1 class="text-h1 about-title">{page.title}</h1>
+        <p class="about-lead">{page.lead}</p>
       </div>
       <RegistrationMark size={56} color="rgba(245,240,232,0.1)" />
     </div>
@@ -26,37 +27,19 @@ import RegistrationMark from '../components/RegistrationMark.astro';
   <section class="about-story section-y">
     <div class="container about-story-inner">
       <div class="story-content">
-        <p class="text-label story-label">The Short Version</p>
-        <p class="story-p">
-          OH! Signs is a small-batch sign and print operation. The equipment is here. The files get reviewed here. The vinyl gets cut here. When something needs fixing, it gets fixed here — not forwarded to a third-party production facility three states away.
-        </p>
-        <p class="story-p">
-          That's the whole story. It's not a remarkable founding narrative — it's just a practical choice to own the output from art file to finished piece.
-        </p>
-        <p class="story-p">
-          The work is die-cut vinyl decals and stickers, UV printing on rigid substrates, and design for both. If it's not on that list, ask — but the answer is probably no.
-        </p>
+        <p class="text-label story-label">{page.story_heading}</p>
+        {storyParagraphs.map((p) => <p class="story-p">{p}</p>)}
       </div>
 
       <div class="how-we-work">
-        <p class="text-label how-label">How We Work</p>
+        <p class="text-label how-label">{page.values_heading}</p>
         <dl class="values-list">
-          <div class="value-item">
-            <dt>Files reviewed before print</dt>
-            <dd>Art gets checked before it runs. Better to spend five minutes catching a problem than to reprint an entire order.</dd>
-          </div>
-          <div class="value-item">
-            <dt>Honest turnaround times</dt>
-            <dd>You get a realistic estimate. Rush jobs happen — we'll tell you when we can and can't do one.</dd>
-          </div>
-          <div class="value-item">
-            <dt>Quoted price is the price</dt>
-            <dd>No hidden fees when the invoice arrives.</dd>
-          </div>
-          <div class="value-item">
-            <dt>No minimum orders</dt>
-            <dd>One sticker is a real order. Pricing scales with quantity.</dd>
-          </div>
+          {page.values.map(({ name, desc }) => (
+            <div class="value-item">
+              <dt>{name}</dt>
+              <dd>{desc}</dd>
+            </div>
+          ))}
         </dl>
       </div>
     </div>
@@ -67,11 +50,11 @@ import RegistrationMark from '../components/RegistrationMark.astro';
     <div class="container">
       <div class="about-cta-box">
         <CropCorners color="var(--paper)" gap={14} size={16} weight={1} />
-        <h2 class="text-h2 about-cta-heading">Ready to start a project?</h2>
-        <p class="about-cta-body">Start with a quote request, or email us if you have questions first.</p>
+        <h2 class="text-h2 about-cta-heading">{page.cta_heading}</h2>
+        <p class="about-cta-body">{page.cta_body}</p>
         <div class="about-cta-btns">
-          <a href="/quote" class="btn-sticker">Get a Quote</a>
-          <a href="mailto:hello@ohsigns.shop" class="about-email-link">hello@ohsigns.shop →</a>
+          <a href={page.cta_button.url} class="btn-sticker">{page.cta_button.label}</a>
+          <a href={page.cta_secondary.url} class="about-email-link">{page.cta_secondary.label}</a>
         </div>
       </div>
     </div>

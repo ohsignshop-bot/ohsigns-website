@@ -1,0 +1,25 @@
+{
+  "business_name": "OH! Signs LLC",
+  "email": "hello@ohsigns.shop",
+  "location": "Winston-Salem, NC",
+  "default_description": "Die-cut decals, UV printing on rigid substrates, and brand design. Made in-house by one person in Winston-Salem.",
+  "nav_links": [
+    { "label": "Services", "url": "/services" },
+    { "label": "Work", "url": "/work" },
+    { "label": "Shop", "url": "/shop" },
+    { "label": "About", "url": "/about" },
+    { "label": "Contact", "url": "/contact" }
+  ],
+  "header_button": { "label": "Get a Quote", "url": "/quote" },
+  "footer_tagline": "We're serious about the work, not ourselves.",
+  "footer_links": [
+    { "label": "Services", "url": "/services" },
+    { "label": "Work", "url": "/work" },
+    { "label": "Shop", "url": "/shop" },
+    { "label": "About", "url": "/about" },
+    { "label": "Contact", "url": "/contact" },
+    { "label": "Get a Quote", "url": "/quote" }
+  ],
+  "footer_cta": { "label": "Start a project →", "url": "/quote" },
+  "footer_small_print": "MADE WITH CRAFT, NOT MAGIC."
+}

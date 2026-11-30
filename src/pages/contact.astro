@@ -1,29 +1,20 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import CropCorners from '../components/CropCorners.astro';
-
-const faq = [
-  { q: 'Do you have a minimum order?', a: 'No minimum. One sticker, one sign — whatever you need. Pricing just scales with quantity.' },
-  { q: 'Can you work with my existing files?', a: "Send us what you have and we'll tell you if it's print-ready. If it needs work, we can fix it — we'll tell you upfront what that costs." },
-  { q: 'Do you ship?', a: 'Yes, nationwide. Shipping cost is quoted separately based on order size and destination.' },
-  { q: 'How fast can you turn a job around?', a: "Most orders run 3–5 business days from approved art. Rush jobs are possible — ask and we'll tell you honestly whether we can do it." },
-  { q: 'Do you do installation?', a: "It depends on the job and your location. Ask us — we'll either handle it or point you to someone reliable." },
-];
+import page from '../data/pages/contact.json';
+import { inlineMd } from '../lib/content';
 ---
 
 <Layout
-  title="Contact"
-  description="Get in touch with Oh! Signs — for quotes, questions, and everything in between."
+  title={page.seo_title}
+  description={page.seo_description}
   sheet="09/11"
 >
   <!-- Hero -->
   <section class="contact-hero section-y">
     <div class="container">
-      <h1 class="text-h1 contact-title">Let's talk.</h1>
-      <p class="contact-intro">
-        For quotes, use the <a href="/quote" class="contact-inline-link">quote form</a> — it gives us what we need to respond fast.
-        For everything else, email works great.
-      </p>
+      <h1 class="text-h1 contact-title">{page.title}</h1>
+      <p class="contact-intro" set:html={inlineMd(page.intro)} />
     </div>
   </section>
 
@@ -35,30 +26,21 @@ const faq = [
         <div class="contact-method-box">
           <CropCorners color="var(--cyan)" gap={8} size={12} weight={1} />
           <div class="contact-methods">
-            <div class="contact-method">
-              <p class="contact-method-label">Email</p>
-              <a href="mailto:hello@ohsigns.shop" class="contact-link">hello@ohsigns.shop</a>
-              <p class="contact-method-note">Best for questions, proofing, and anything that needs a paper trail.</p>
-            </div>
-
-            <div class="contact-method">
-              <p class="contact-method-label">Quote Request</p>
-              <a href="/quote" class="contact-link">ohsigns.shop/quote</a>
-              <p class="contact-method-note">Start here if you know what you need. We respond within one business day — usually faster.</p>
-            </div>
-
-            <div class="contact-method">
-              <p class="contact-method-label">Response Time</p>
-              <p class="contact-method-note" style="margin: 0;">Business days, usually within a few hours during shop hours. Nights and weekends — we're not robots.</p>
-            </div>
+            {page.methods.map((m) => (
+              <div class="contact-method">
+                <p class="contact-method-label">{m.label}</p>
+                {m.link_text && m.url && <a href={m.url} class="contact-link">{m.link_text}</a>}
+                <p class="contact-method-note" style={m.link_text ? undefined : 'margin: 0;'}>{m.note}</p>
+              </div>
+            ))}
           </div>
         </div>
       </div>
 
       <div class="contact-faq">
-        <p class="text-label faq-label">Common Questions</p>
+        <p class="text-label faq-label">{page.faq_heading}</p>
         <div class="faq-list">
-          {faq.map(({ q, a }) => (
+          {page.faq.map(({ q, a }) => (
             <details class="faq-item">
               <summary class="faq-q">{q}</summary>
               <p class="faq-a">{a}</p>
@@ -81,8 +63,8 @@ const faq = [
     font-size: var(--text-sm);
     line-height: 1.7;
   }
-  .contact-inline-link { color: var(--yellow); transition: opacity 150ms; }
-  .contact-inline-link:hover { opacity: 0.8; }
+  .contact-intro :global(a) { color: var(--yellow); text-decoration: underline; text-underline-offset: 3px; transition: opacity 150ms; }
+  .contact-intro :global(a:hover) { opacity: 0.8; }
 
   /* Contact section */
   .contact-section { background: var(--key); border-top: 1px solid rgba(245,240,232,0.06); }

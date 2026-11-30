@@ -1,0 +1,19 @@
+{
+  "seo_title": "About",
+  "seo_description": "OH! Signs is one person in Winston-Salem making die-cut decals, UV prints, and brand design in-house.",
+  "title": "We're OH! Signs.",
+  "lead": "One person. Winston-Salem, NC. Everything designed, printed, and cut in-house — no outsourced production, no vendor chain to call when something goes wrong.",
+  "story_heading": "The Short Version",
+  "story": "OH! Signs is a small-batch sign and print operation. The equipment is here. The files get reviewed here. The vinyl gets cut here. When something needs fixing, it gets fixed here — not forwarded to a third-party production facility three states away.\n\nThat's the whole story. It's not a remarkable founding narrative — it's just a practical choice to own the output from art file to finished piece.\n\nThe work is die-cut vinyl decals and stickers, UV printing on rigid substrates, and design for both. If it's not on that list, ask — but the answer is probably no.",
+  "values_heading": "How We Work",
+  "values": [
+    { "name": "Files reviewed before print", "desc": "Art gets checked before it runs. Better to spend five minutes catching a problem than to reprint an entire order." },
+    { "name": "Honest turnaround times", "desc": "You get a realistic estimate. Rush jobs happen — we'll tell you when we can and can't do one." },
+    { "name": "Quoted price is the price", "desc": "No hidden fees when the invoice arrives." },
+    { "name": "No minimum orders", "desc": "One sticker is a real order. Pricing scales with quantity." }
+  ],
+  "cta_heading": "Ready to start a project?",
+  "cta_body": "Start with a quote request, or email us if you have questions first.",
+  "cta_button": { "label": "Get a Quote", "url": "/quote" },
+  "cta_secondary": { "label": "hello@ohsigns.shop →", "url": "mailto:hello@ohsigns.shop" }
+}

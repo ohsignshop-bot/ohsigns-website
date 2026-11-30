@@ -1,0 +1,34 @@
+{
+  "title": "Design Services",
+  "order": 3,
+  "color": "yellow",
+  "code": "Y",
+  "seo_description": "Logo design, brand identity, signage layout, and file prep from Oh! Signs — art that goes to press looking right.",
+  "card_title": "Design Services",
+  "card_blurb": "Logo, brand identity, and print-ready artwork. Files go to press looking correct.",
+  "card_link_text": "See design options →",
+  "intro": "Great printing starts with great art. We do original design, brand systems, and production-ready file prep — so nothing goes to press looking wrong.",
+  "quote_button": "Get a Design Quote",
+  "show_sample_link": false,
+  "items_heading": "What We Offer",
+  "items": [
+    { "name": "Logo Design", "desc": "Original mark or wordmark delivered in all standard formats (AI, EPS, SVG, PNG). Includes a one-page usage guide so the logo stays consistent." },
+    { "name": "Brand Identity", "desc": "Logo plus colour system, type pairing, and basic brand guidelines. Scoped to fit small businesses through full commercial rollouts." },
+    { "name": "Signage Layout", "desc": "Take your logo and copy and design a sign that works at scale. We know what reads from ten feet and what disappears." },
+    { "name": "File Prep & Cleanup", "desc": "Already have a logo but it's a low-res JPG from 2009? We vectorise, clean up, and prep it for production. Flat fee, fast turn." },
+    { "name": "Retouching & Modifications", "desc": "Add a year, swap a tagline, adjust a colour. Small revisions handled quickly without charging for a whole new design." }
+  ],
+  "process": {
+    "heading": "The Process",
+    "steps": [
+      { "title": "Brief", "body": "Tell us what the business does, who it's for, and what feeling you're going for. The more detail, the better the first round." },
+      { "title": "Concepts", "body": "We deliver initial concepts. Logo projects typically include 2–3 directions — you pick one to develop." },
+      { "title": "Revisions", "body": "Two rounds of revisions included. Additional rounds at an hourly rate. Most projects wrap in two." },
+      { "title": "Final Files", "body": "Production-ready files delivered in all formats — and we'll answer questions about how to use them going forward." }
+    ],
+    "button": "Start a Design Project"
+  },
+  "specs_heading": "",
+  "specs": [],
+  "specs_button": ""
+}

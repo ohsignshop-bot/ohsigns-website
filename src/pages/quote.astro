@@ -2,22 +2,21 @@
 import Layout from '../layouts/Layout.astro';
 import QuoteForm from '../components/QuoteForm/index.tsx';
 import '../components/QuoteForm/styles.css';
+import page from '../data/pages/quote.json';
 
 const bmsUrl = import.meta.env.PUBLIC_BMS_REQUEST_URL || 'https://bms.ohsigns.shop/api/public/requests';
 ---
 
 <Layout
-  title="Get a Quote"
-  description="Request a quote for die-cut decals, UV-printed hard goods, or design services from Oh! Signs."
+  title={page.seo_title}
+  description={page.seo_description}
   sheet="10/11"
 >
   <section class="quote-page">
     <div class="container quote-shell">
       <header class="quote-header">
-        <h1 class="text-h1 quote-title">Let's build something.</h1>
-        <p class="quote-subtitle">
-          Pick a service, share the details, and we'll reply within one business day with a detailed quote.
-        </p>
+        <h1 class="text-h1 quote-title">{page.title}</h1>
+        <p class="quote-subtitle">{page.subtitle}</p>
       </header>
 
       <QuoteForm client:load mode="quote" bmsUrl={bmsUrl} />
