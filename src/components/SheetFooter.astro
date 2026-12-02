@@ -13,7 +13,6 @@ const navLinks = site.footer_links
 
 const services = [
   ...(await getServices()).map((s) => ({ href: `/services/${s.id}`, label: s.data.title })),
-  { href: '/sample-pack', label: 'Free Sample Pack' },
 ];
 
 const EMAIL = site.email;

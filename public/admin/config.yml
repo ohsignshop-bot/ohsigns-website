@@ -65,12 +65,6 @@ collections:
           - { name: hero_subline, label: Small line under the links, widget: string }
           - { name: services_heading, label: Services section title (press Enter for a new line), widget: text }
           - { name: services_button, label: Services section button, widget: object, fields: &link_fields [{ name: label, label: Button text, widget: string }, { name: url, label: "Link (a page like /quote, a full https:// address, or mailto:)", widget: string }] }
-          - { name: sample_card_top, label: Sample card — small top text, widget: string }
-          - { name: sample_card_big, label: Sample card — big word, widget: string }
-          - { name: sample_card_bottom, label: Sample card — bottom text (Enter for new line), widget: text }
-          - { name: sample_heading, label: Sample section title, widget: string }
-          - { name: sample_body, label: Sample section text, widget: text }
-          - { name: sample_button, label: Sample section button, widget: object, fields: *link_fields }
           - { name: work_heading, label: Recent projects title, widget: string, hint: Projects marked "Show on home page" in Work appear here. }
           - { name: work_button, label: Recent projects button, widget: object, fields: *link_fields }
           - { name: steps_heading, label: How it works — title, widget: string }
@@ -173,29 +167,6 @@ collections:
               - { name: q, label: Question, widget: string }
               - { name: a, label: Answer, widget: text }
 
-      - name: sample_pack
-        label: Sample pack page
-        file: src/data/pages/sample-pack.json
-        format: json
-        fields:
-          - { name: seo_title, label: Browser tab title, widget: string }
-          - { name: seo_description, label: Google description, widget: text }
-          - { name: title, label: Page title, widget: string }
-          - { name: intro, label: Intro text, widget: text }
-          - { name: button, label: Button text, widget: string }
-          - name: badge_lines
-            label: Badge small lines
-            widget: list
-            field: { name: line, label: Line, widget: string }
-          - { name: contents_heading, label: Contents — heading, widget: string }
-          - name: contents
-            label: What's in the pack
-            widget: list
-            field: { name: item, label: Item, widget: string }
-          - { name: contents_note, label: Note under the list, widget: text }
-          - { name: form_heading, label: Form — heading, widget: string }
-          - { name: form_note, label: Form — note, widget: text }
-
       - name: quote
         label: Get a Quote page
         file: src/data/pages/quote.json
@@ -243,7 +214,6 @@ collections:
       - { name: seo_description, label: Google description, widget: text, required: false }
       - { name: intro, label: Page intro text, widget: text }
       - { name: quote_button, label: Quote button text, widget: string, default: Get a Quote }
-      - { name: show_sample_link, label: Show the "Free Sample Pack" link, widget: boolean, default: true }
       - { name: items_heading, label: List heading (e.g. What We Make), widget: string, default: What We Make }
       - name: items
         label: List of what you make or offer

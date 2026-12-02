@@ -32,3 +32,7 @@
 
 # Old Shopify policy pages → contact
 /policies/*        /contact       301
+
+# Sample pack retired — send old links to the quote form
+/sample-pack     /quote         301
+/sample-pack/    /quote         301

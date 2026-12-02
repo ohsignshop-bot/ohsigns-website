@@ -29,7 +29,6 @@ const services = defineCollection({
     card_link_text: z.string().default('Learn more →'),
     intro: z.string(),
     quote_button: z.string().default('Get a Quote'),
-    show_sample_link: z.boolean().default(true),
     items_heading: z.string().default('What We Make'),
     items: z.array(nameDesc).default([]),
     side_list: z.object({

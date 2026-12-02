@@ -1,36 +1,77 @@
 {
   "seo_title": "Oh! Signs",
   "seo_description": "Die-cut vinyl decals, UV printing, and brand design. Made in-house in Winston-Salem, NC.",
-  "hero_words": ["Design", "Print", "Impact"],
+  "hero_words": [
+    "Design",
+    "Print",
+    "Impact"
+  ],
   "hero_frames": [
-    { "image": "/work/storefront-window.png", "alt": "Storefront window graphics and vinyl lettering at night" },
-    { "image": "/work/fleet-decals.png", "alt": "Service van with cut-vinyl logo panel and door lettering" },
-    { "image": "/work/spice-route-wrap.png", "alt": "Food truck with bold vinyl panel graphics" }
+    {
+      "image": "/work/storefront-window.png",
+      "alt": "Storefront window graphics and vinyl lettering at night"
+    },
+    {
+      "image": "/work/fleet-decals.png",
+      "alt": "Service van with cut-vinyl logo panel and door lettering"
+    },
+    {
+      "image": "/work/spice-route-wrap.png",
+      "alt": "Food truck with bold vinyl panel graphics"
+    }
   ],
   "hero_links": [
-    { "label": "Get a Quote", "url": "/quote" },
-    { "label": "See Our Work", "url": "/work" }
+    {
+      "label": "Get a Quote",
+      "url": "/quote"
+    },
+    {
+      "label": "See Our Work",
+      "url": "/work"
+    }
   ],
   "hero_subline": "Decals, UV printing & design. Made in-house in Winston-Salem, NC.",
   "services_heading": "Three things.\nDone well.",
-  "services_button": { "label": "Browse all services", "url": "/services" },
-  "sample_card_top": "4 × 5.25 in",
-  "sample_card_big": "Free.",
-  "sample_card_bottom": "Seven\nprinted\npieces.",
-  "sample_heading": "We'll send you a free sample pack.",
-  "sample_body": "A 4×5.25\" rigid mailer with seven finished printed pieces from our shop — actual output, not swatches. Decals, UV prints, different substrates and finishes, all produced here. See what the work looks like before you commit to anything.",
-  "sample_button": { "label": "Request a Free Sample Pack", "url": "/sample-pack" },
+  "services_button": {
+    "label": "Browse all services",
+    "url": "/services"
+  },
   "work_heading": "Recent projects.",
-  "work_button": { "label": "See all work", "url": "/work" },
+  "work_button": {
+    "label": "See all work",
+    "url": "/work"
+  },
   "steps_heading": "How it works.",
   "steps": [
-    { "label": "PREPRESS", "title": "Tell us what you need", "body": "Fill out the quote form or email us directly. The more detail you give, the faster we turn a quote around." },
-    { "label": "PROOF", "title": "We send a quote", "body": "Usually within one business day. You approve the price and artwork before anything runs." },
-    { "label": "PRODUCTION", "title": "Made here", "body": "Fabricated in-house in Winston-Salem, NC. One person, one shop — no handoffs." },
-    { "label": "DELIVERY", "title": "Ships or pick up", "body": "We ship nationwide. Local pickup is available." }
+    {
+      "label": "PREPRESS",
+      "title": "Tell us what you need",
+      "body": "Fill out the quote form or email us directly. The more detail you give, the faster we turn a quote around."
+    },
+    {
+      "label": "PROOF",
+      "title": "We send a quote",
+      "body": "Usually within one business day. You approve the price and artwork before anything runs."
+    },
+    {
+      "label": "PRODUCTION",
+      "title": "Made here",
+      "body": "Fabricated in-house in Winston-Salem, NC. One person, one shop — no handoffs."
+    },
+    {
+      "label": "DELIVERY",
+      "title": "Ships or pick up",
+      "body": "We ship nationwide. Local pickup is available."
+    }
   ],
   "cta_heading": "Ready to make something?",
   "cta_body": "Send us what you have. We'll quote it, proof it, and make it.",
-  "cta_button": { "label": "Get a Quote", "url": "/quote" },
-  "cta_secondary": { "label": "Email us directly", "url": "mailto:hello@ohsigns.shop" }
+  "cta_button": {
+    "label": "Get a Quote",
+    "url": "/quote"
+  },
+  "cta_secondary": {
+    "label": "Email us directly",
+    "url": "mailto:hello@ohsigns.shop"
+  }
 }

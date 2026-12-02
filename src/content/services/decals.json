@@ -9,21 +9,47 @@
   "card_link_text": "See decal options →",
   "intro": "Cut vinyl and printed stickers. Any shape, no minimum. Quote based on size, quantity, and material — attach your file and we move fast.",
   "quote_button": "Get a Quote",
-  "show_sample_link": true,
   "items_heading": "What We Make",
   "items": [
-    { "name": "Cut Vinyl Decals", "desc": "Single or multi-colour, precision-cut from durable calendered or cast vinyl. No substrate — just the vinyl, cut to shape." },
-    { "name": "Printed Stickers", "desc": "Full-colour CMYK on vinyl or paper stock with or without laminate. White ink available for printing on dark or clear material." },
-    { "name": "Wall Decals", "desc": "Removable or permanent vinyl for interior walls. Clean install, clean removal. Used in offices, retail, and residential." },
-    { "name": "Hard Hat & Safety Labels", "desc": "UV-resistant, waterproof labels built to survive a job site. Custom shapes and sizes." }
+    {
+      "name": "Cut Vinyl Decals",
+      "desc": "Single or multi-colour, precision-cut from durable calendered or cast vinyl. No substrate — just the vinyl, cut to shape."
+    },
+    {
+      "name": "Printed Stickers",
+      "desc": "Full-colour CMYK on vinyl or paper stock with or without laminate. White ink available for printing on dark or clear material."
+    },
+    {
+      "name": "Wall Decals",
+      "desc": "Removable or permanent vinyl for interior walls. Clean install, clean removal. Used in offices, retail, and residential."
+    },
+    {
+      "name": "Hard Hat & Safety Labels",
+      "desc": "UV-resistant, waterproof labels built to survive a job site. Custom shapes and sizes."
+    }
   ],
   "specs_heading": "What to send us.",
   "specs": [
-    { "label": "Preferred format", "value": "Vector AI, EPS, or PDF with outlined fonts. High-res PNG/TIFF accepted for print-only jobs." },
-    { "label": "Colour mode", "value": "CMYK for full-colour print. PMS references accepted for cut vinyl colour matching." },
-    { "label": "Bleed", "value": "3mm bleed on all edges for die-cut stickers. We'll confirm before cutting." },
-    { "label": "Minimum order", "value": "None. One sticker is fine. Pricing scales with quantity." },
-    { "label": "Lead time", "value": "3–5 business days for most orders. Rush available — ask." }
+    {
+      "label": "Preferred format",
+      "value": "Vector AI, EPS, or PDF with outlined fonts. High-res PNG/TIFF accepted for print-only jobs."
+    },
+    {
+      "label": "Colour mode",
+      "value": "CMYK for full-colour print. PMS references accepted for cut vinyl colour matching."
+    },
+    {
+      "label": "Bleed",
+      "value": "3mm bleed on all edges for die-cut stickers. We'll confirm before cutting."
+    },
+    {
+      "label": "Minimum order",
+      "value": "None. One sticker is fine. Pricing scales with quantity."
+    },
+    {
+      "label": "Lead time",
+      "value": "3–5 business days for most orders. Rush available — ask."
+    }
   ],
   "specs_button": "Start a Decal Quote"
 }

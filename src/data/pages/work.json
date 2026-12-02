@@ -4,6 +4,12 @@
   "title": "Our Work.",
   "intro": "Recent projects across die-cut decals, UV printing, and brand design.",
   "cta_heading": "Ready to start a project?",
-  "cta_button": { "label": "Get a Quote", "url": "/quote" },
-  "cta_secondary": { "label": "Request Sample Pack →", "url": "/sample-pack" }
+  "cta_button": {
+    "label": "Get a Quote",
+    "url": "/quote"
+  },
+  "cta_secondary": {
+    "label": "Ask a question →",
+    "url": "/contact"
+  }
 }
