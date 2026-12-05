@@ -30,6 +30,34 @@
     {
       "name": "Wall Lettering & Decals",
       "desc": "Bring blank walls to life with custom vinyl lettering, graphics, quotes, and decorative designs for homes, offices, and businesses."
+    },
+    {
+      "name": "Vehicle Lettering",
+      "desc": "Put your brand on the road with custom-cut vinyl lettering and graphics for cars, trucks, and work vehicles."
+    },
+    {
+      "name": "Trailer Lettering",
+      "desc": "Custom vinyl lettering and graphics to give your trailer a professional look, showcase your business, or display important information."
+    },
+    {
+      "name": "USDOT & MC Number Decals",
+      "desc": "Clearly display your required USDOT and MC identification numbers with clean, legible, custom-cut vinyl decals."
+    },
+    {
+      "name": "Boat Registration Numbers",
+      "desc": "Custom-cut registration numbers for boats, made for a clean, easy-to-read finish on your vessel."
+    },
+    {
+      "name": "Yard Signs",
+      "desc": "Custom yard signs for advertising, events, promotions, real estate, and personal messages. Made to get your message noticed."
+    },
+    {
+      "name": "Real Estate Sign Riders",
+      "desc": "Add useful information to your real estate signs with custom-cut riders for messages like Open House, For Sale, Pending, and more."
+    },
+    {
+      "name": "Paint Stencils",
+      "desc": "Reusable or single-use custom-cut stencils for painting logos, lettering, numbers, and graphics onto different surfaces."
     }
   ],
   "side_list": null,
