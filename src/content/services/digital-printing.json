@@ -2,22 +2,43 @@
   "title": "Digital Printing",
   "order": 4,
   "color": "yellow",
-  "code": "D",
-  "seo_description": "Business cards, flyers, postcards, menus, sticker sheets, and copies printed in-house on our Xerox press at Oh! Signs.",
+  "code": "DP",
   "card_title": "Digital Printing",
   "card_blurb": "Business cards, flyers, postcards, menus, and copies — full colour on our Xerox press.",
   "card_link_text": "See printing options →",
+  "seo_description": "Business cards, flyers, postcards, menus, sticker sheets, and copies printed in-house on our Xerox press at Oh! Signs.",
   "intro": "Everyday printing done right, on our Xerox colour press. Sharp text, consistent colour, and paper that feels like you meant it — from a stack of business cards to a box of flyers.",
   "quote_button": "Get a Printing Quote",
   "items_heading": "What We Print",
   "items": [
-    { "name": "Business Cards", "desc": "Full colour on heavy cardstock. Single or double sided." },
-    { "name": "Flyers & Postcards", "desc": "Promotions, events, and mailers in standard or custom sizes." },
-    { "name": "Menus & Brochures", "desc": "Menus, price lists, folded brochures, and handouts for your counter." },
-    { "name": "Small Posters", "desc": "Posters and signs up to 12×18 for windows, events, and bulletin boards." },
-    { "name": "Sticker & Label Sheets", "desc": "Printed sticker sheets on sticker paper or printable vinyl. Pair it with our cutter for custom shapes." },
-    { "name": "Temporary Tattoos", "desc": "Your logo or artwork on temporary tattoo paper — events, giveaways, and party favours." },
-    { "name": "Copies", "desc": "Colour and black-and-white copies and prints from your files." }
+    {
+      "name": "Business Cards",
+      "desc": "Full colour on heavy cardstock. Single or double sided."
+    },
+    {
+      "name": "Flyers & Postcards",
+      "desc": "Promotions, events, and mailers in standard or custom sizes."
+    },
+    {
+      "name": "Menus & Brochures",
+      "desc": "Menus, price lists, folded brochures, and handouts for your counter."
+    },
+    {
+      "name": "Small Posters",
+      "desc": "Posters and signs up to 12×18 for windows, events, and bulletin boards."
+    },
+    {
+      "name": "Sticker & Label Sheets",
+      "desc": "Printed sticker sheets on sticker paper or printable vinyl. Pair it with our cutter for custom shapes."
+    },
+    {
+      "name": "Temporary Tattoos",
+      "desc": "Your logo or artwork on temporary tattoo paper — events, giveaways, and party favours."
+    },
+    {
+      "name": "Copies",
+      "desc": "Colour and black-and-white copies and prints from your files."
+    }
   ],
   "side_list": {
     "heading": "Paper & Stock",
@@ -31,13 +52,29 @@
     ],
     "note": "Have a specific paper in mind? Ask — we can usually source it."
   },
+  "process": null,
   "specs_heading": "What to send us.",
   "specs": [
-    { "label": "Preferred format", "value": "Print-ready PDF with fonts embedded or outlined. High-res PNG or JPG accepted." },
-    { "label": "Colour mode", "value": "CMYK. We can convert from RGB — ask if you need a proof first." },
-    { "label": "Bleed", "value": "Add 1/8\" bleed on all edges for anything printed edge to edge." },
-    { "label": "Max sheet size", "value": "13×19 inches." },
-    { "label": "Minimum order", "value": "None. Pricing scales with quantity." }
+    {
+      "label": "Preferred format",
+      "value": "Print-ready PDF with fonts embedded or outlined. High-res PNG or JPG accepted."
+    },
+    {
+      "label": "Colour mode",
+      "value": "CMYK. We can convert from RGB — ask if you need a proof first."
+    },
+    {
+      "label": "Bleed",
+      "value": "Add 1/8\" bleed on all edges for anything printed edge to edge."
+    },
+    {
+      "label": "Max sheet size",
+      "value": "13×19 inches."
+    },
+    {
+      "label": "Minimum order",
+      "value": "None. Pricing scales with quantity."
+    }
   ],
   "specs_button": "Start a Printing Quote"
 }
