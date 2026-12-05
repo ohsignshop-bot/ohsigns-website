@@ -3,35 +3,48 @@
   "order": 5,
   "color": "yellow",
   "code": "Y",
-  "seo_description": "Logo design, brand identity, signage layout, and file prep from Oh! Signs — art that goes to press looking right.",
   "card_title": "Design Services",
-  "card_blurb": "Logo, brand identity, and print-ready artwork. Files go to press looking correct.",
+  "card_blurb": "Logo, brand identity, digital and print-ready artwork. Files go to press looking correct.",
   "card_link_text": "See design options →",
+  "seo_description": "Logo design, brand identity, signage layout, and file prep from Oh! Signs — art that goes to press looking right.",
   "intro": "Great printing starts with great art. We do original design, brand systems, and production-ready file prep — so nothing goes to press looking wrong.",
   "quote_button": "Get a Design Quote",
   "items_heading": "What We Offer",
   "items": [
     {
       "name": "Logo Design",
-      "desc": "Original mark or wordmark delivered in all standard formats (AI, EPS, SVG, PNG). Includes a one-page usage guide so the logo stays consistent."
+      "desc": "A logo that gives your business its own identity. Custom-designed from scratch to reflect your brand, personality, and what you do."
     },
     {
       "name": "Brand Identity",
-      "desc": "Logo plus colour system, type pairing, and basic brand guidelines. Scoped to fit small businesses through full commercial rollouts."
+      "desc": "More than just a logo. Build a consistent look for your business with custom colors, typography, visual elements, and brand guidelines."
     },
     {
       "name": "Signage Layout",
-      "desc": "Take your logo and copy and design a sign that works at scale. We know what reads from ten feet and what disappears."
+      "desc": "Let's make sure everything looks right before it goes into production. We prepare layouts and digital proofs so you can see exactly what you're getting. Free with qualifying orders."
     },
     {
-      "name": "File Prep & Cleanup",
-      "desc": "Already have a logo but it's a low-res JPG from 2009? We vectorise, clean up, and prep it for production. Flat fee, fast turn."
+      "name": "Logo Cleanup & Vector Conversion",
+      "desc": "Have a logo that's blurry, pixelated, or not quite production-ready? We'll clean it up, redraw it, and convert it into a crisp vector file ready for print, vinyl cutting, and more."
     },
     {
-      "name": "Retouching & Modifications",
-      "desc": "Add a year, swap a tagline, adjust a colour. Small revisions handled quickly without charging for a whole new design."
+      "name": "Illustration",
+      "desc": "Custom, Non-Ai, illustrations made from scratch for your brand, products, personal projects, or just because you have an idea worth bringing to life."
+    },
+    {
+      "name": "Menu Design",
+      "desc": "Give your menu the attention it deserves. Custom layouts that organize your offerings, look great, and make it easy for customers to decide what they're ordering."
+    },
+    {
+      "name": "Flyer Design",
+      "desc": "Promote your business, event, or next big idea with eye-catching custom flyers designed to get your message across."
+    },
+    {
+      "name": "Social Media Graphics",
+      "desc": "Keep your social feeds looking sharp with custom graphics for promotions, announcements, events, and everyday posts."
     }
   ],
+  "side_list": null,
   "process": {
     "heading": "The Process",
     "steps": [
