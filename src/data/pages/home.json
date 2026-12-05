@@ -1,11 +1,6 @@
 {
   "seo_title": "Oh! Signs",
   "seo_description": "Decals, UV printing, fine-art and photo prints, digital printing, and design. Made in-house in Winston-Salem, NC.",
-  "hero_words": [
-    "Design",
-    "Print",
-    "Impact"
-  ],
   "hero_frames": [
     {
       "image": "/work/storefront-window.png",
@@ -20,6 +15,11 @@
       "alt": "Food truck with bold vinyl panel graphics"
     }
   ],
+  "hero_words": [
+    "Design",
+    "Print",
+    "Impact"
+  ],
   "hero_links": [
     {
       "label": "Get a Quote",
@@ -31,7 +31,7 @@
     }
   ],
   "hero_subline": "Decals, prints & design. Made in-house in Winston-Salem, NC.",
-  "services_heading": "Five things.\nDone well.",
+  "services_heading": "What we do.",
   "services_button": {
     "label": "Browse all services",
     "url": "/services"
