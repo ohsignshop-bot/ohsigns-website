@@ -2,11 +2,11 @@
   "title": "UV Printing",
   "order": 2,
   "color": "magenta",
-  "code": "M",
-  "seo_description": "Flat-bed UV printing onto acrylic, metal, wood, foam board, and more. Made in-house at Oh! Signs.",
+  "code": "UV",
   "card_title": "UV Printing",
   "card_blurb": "Flat-bed UV on rigid substrates — aluminum, acrylic, PVC foam, wood. Edge to edge.",
   "card_link_text": "See UV options →",
+  "seo_description": "Flat-bed UV printing onto acrylic, metal, wood, foam board, and more. Made in-house at Oh! Signs.",
   "intro": "Flat-bed UV curing means ink bonds directly to the substrate — no wrap, no laminate required. Scratch-resistant, fade-resistant, as sharp as the file you send.",
   "quote_button": "Get a UV Quote",
   "items_heading": "Why UV",
@@ -44,6 +44,7 @@
     ],
     "note": "Don't see your material? Ask — we test new substrates regularly."
   },
+  "process": null,
   "specs_heading": "What to send us.",
   "specs": [
     {
