@@ -3,31 +3,37 @@
   "order": 1,
   "color": "cyan",
   "code": "C",
-  "seo_description": "Custom die-cut vinyl decals and printed stickers made in-house at Oh! Signs in Winston-Salem.",
   "card_title": "Decals & Stickers",
-  "card_blurb": "Die-cut vinyl decals and stickers in any shape and size. Designed and cut here.",
+  "card_blurb": "From small stickers to big vinyl graphics, we make custom decals in just about any shape, size, or color. Designed, printed, and cut right here.",
   "card_link_text": "See decal options →",
+  "seo_description": "Custom die-cut vinyl decals and printed stickers made in-house at Oh! Signs in Winston-Salem.",
   "intro": "Cut vinyl and printed stickers. Any shape, no minimum. Quote based on size, quantity, and material — attach your file and we move fast.",
   "quote_button": "Get a Quote",
   "items_heading": "What We Make",
   "items": [
     {
       "name": "Cut Vinyl Decals",
-      "desc": "Single or multi-colour, precision-cut from durable calendered or cast vinyl. No substrate — just the vinyl, cut to shape."
+      "desc": "Custom-cut vinyl decals in just about any shape, size, or color. Great for branding, personal projects, labels, and more."
     },
     {
-      "name": "Printed Stickers",
-      "desc": "Full-colour CMYK on vinyl or paper stock with or without laminate. White ink available for printing on dark or clear material."
+      "name": "Window Lettering",
+      "desc": "Custom vinyl lettering for windows, storefronts, and glass surfaces. Perfect for business names, logos, promotions, and more"
     },
     {
-      "name": "Wall Decals",
-      "desc": "Removable or permanent vinyl for interior walls. Clean install, clean removal. Used in offices, retail, and residential."
+      "name": "Storefront Hours Decals",
+      "desc": "Make sure customers know when you're open. Custom-cut window decals displaying your business hours and important information."
     },
     {
-      "name": "Hard Hat & Safety Labels",
-      "desc": "UV-resistant, waterproof labels built to survive a job site. Custom shapes and sizes."
+      "name": "Door & Suite Lettering",
+      "desc": "Give your entrance a clean, professional look with custom lettering for business names, suite numbers, office numbers, and identification."
+    },
+    {
+      "name": "Wall Lettering & Decals",
+      "desc": "Bring blank walls to life with custom vinyl lettering, graphics, quotes, and decorative designs for homes, offices, and businesses."
     }
   ],
+  "side_list": null,
+  "process": null,
   "specs_heading": "What to send us.",
   "specs": [
     {
