@@ -2,19 +2,31 @@
   "title": "Fine Art & Photo Prints",
   "order": 3,
   "color": "cyan",
-  "code": "F",
-  "seo_description": "Archival pigment fine-art and photo prints up to 17 inches wide, printed in-house at Oh! Signs in Winston-Salem.",
+  "code": "FA",
   "card_title": "Fine Art & Photo Prints",
   "card_blurb": "Archival pigment prints on fine-art and photo papers, up to 17\" wide. Printed on our Epson.",
   "card_link_text": "See print options →",
+  "seo_description": "Archival pigment fine-art and photo prints up to 17 inches wide, printed in-house at Oh! Signs in Winston-Salem.",
   "intro": "Gallery-quality prints of your photos, artwork, and illustrations. Printed with archival pigment inks on our Epson SureColor P800, on papers chosen for the piece.",
   "quote_button": "Get a Print Quote",
   "items_heading": "What We Print",
   "items": [
-    { "name": "Fine Art Prints", "desc": "Artwork and illustration reproductions on textured fine-art papers. Rich blacks, smooth gradients, no visible dots." },
-    { "name": "Photo Prints", "desc": "Your photos on baryta, velvet, or matte photo paper — from a single 4×6 to a 17\"-wide statement print." },
-    { "name": "Canvas Prints", "desc": "Printed on canvas paper for a painted look. Ask about mounting and panels." },
-    { "name": "Art Editions & Merch", "desc": "Small runs of prints for artists and makers — markets, shops, and online stores. Consistent colour from the first print to the last." }
+    {
+      "name": "Fine Art Prints",
+      "desc": "Artwork and illustration reproductions on textured fine-art papers. Rich blacks, smooth gradients, no visible dots."
+    },
+    {
+      "name": "Photo Prints",
+      "desc": "Your photos on baryta, velvet, or matte photo paper — from a single 4×6 to a 17\"-wide statement print."
+    },
+    {
+      "name": "Canvas Prints",
+      "desc": "Printed on canvas paper for a painted look. Ask about mounting and panels."
+    },
+    {
+      "name": "Art Editions & Merch",
+      "desc": "Small runs of prints for artists and makers — markets, shops, and online stores. Consistent colour from the first print to the last."
+    }
   ],
   "side_list": {
     "heading": "Papers",
@@ -30,12 +42,25 @@
     ],
     "note": "Not sure which paper suits your piece? Ask — we'll recommend one."
   },
+  "process": null,
   "specs_heading": "What to send us.",
   "specs": [
-    { "label": "Preferred format", "value": "High-resolution TIFF, PNG, or JPG at 300 dpi at the final print size. PDF works too." },
-    { "label": "Colour", "value": "Adobe RGB or sRGB. Send the original file, not a screenshot or social media download." },
-    { "label": "Max width", "value": "Up to 17 inches wide." },
-    { "label": "Minimum order", "value": "None. One print is a real order." }
+    {
+      "label": "Preferred format",
+      "value": "High-resolution TIFF, PNG, or JPG at 300 dpi at the final print size. PDF works too."
+    },
+    {
+      "label": "Colour",
+      "value": "Adobe RGB or sRGB. Send the original file, not a screenshot or social media download."
+    },
+    {
+      "label": "Max width",
+      "value": "Up to 17 inches wide."
+    },
+    {
+      "label": "Minimum order",
+      "value": "None. One print is a real order."
+    }
   ],
   "specs_button": "Start a Print Quote"
 }
