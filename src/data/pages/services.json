@@ -1,10 +1,16 @@
 {
   "seo_title": "Services",
-  "seo_description": "Die-cut vinyl decals, UV printing on rigid substrates, and brand design — made in-house at Oh! Signs.",
+  "seo_description": "Decals, UV printing, fine-art and photo prints, business printing, and design — made in-house at Oh! Signs.",
   "title": "What We Do.",
-  "intro": "Three capabilities. Everything in-house. No mystery vendors, no three-week gaps while your job floats across a supply chain.",
+  "intro": "Five capabilities. Everything in-house. No mystery vendors, no three-week gaps while your job floats across a supply chain.",
   "cta_heading": "Not sure what you need?",
   "cta_body": "Tell us what you're trying to accomplish. We'll figure out the right approach.",
-  "cta_button": { "label": "Get a Quote", "url": "/quote" },
-  "cta_secondary": { "label": "Ask a question →", "url": "/contact" }
+  "cta_button": {
+    "label": "Get a Quote",
+    "url": "/quote"
+  },
+  "cta_secondary": {
+    "label": "Ask a question →",
+    "url": "/contact"
+  }
 }
